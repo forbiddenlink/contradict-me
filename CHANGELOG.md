@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.5](https://github.com/forbiddenlink/contradict-me/compare/v1.2.4...v1.2.5) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** raise glob override floor to 14.0.6 ([#178](https://github.com/forbiddenlink/contradict-me/issues/178)) ([ad26488](https://github.com/forbiddenlink/contradict-me/commit/ad26488b68efc38673a8009de85d7c6a6f39c457))
+
 ## [1.2.4](https://github.com/forbiddenlink/contradict-me/compare/v1.2.3...v1.2.4) (2026-12-01)
 
 
