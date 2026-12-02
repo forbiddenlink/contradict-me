@@ -102,7 +102,7 @@ export default function ChatInput({ onSend, isLoading, error }: ChatInputProps) 
         disabled={isLoading}
         autoFocus
         maxLength={MAX_MESSAGE_LENGTH}
-        className="flex-1 px-5 sm:px-6 py-4 sm:py-5 rounded-2xl border-2 border-gray-200 dark:border-slate-700 focus:border-teal-500 dark:focus:border-teal-400 focus:ring-4 focus:ring-teal-100 dark:focus:ring-teal-900/50 outline-none transition-all placeholder:text-slate-500 dark:placeholder:text-slate-400 disabled:opacity-50 disabled:cursor-not-allowed bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-base sm:text-lg"
+        className="flex-1 px-5 sm:px-6 py-4 sm:py-5 rounded-[2px] border-2 border-gray-200 dark:border-slate-700 focus:border-teal-500 dark:focus:border-teal-400 focus:ring-4 focus:ring-teal-100 dark:focus:ring-teal-900/50 outline-none transition-all placeholder:text-slate-500 dark:placeholder:text-slate-400 disabled:opacity-50 disabled:cursor-not-allowed bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-base sm:text-lg"
         aria-label="Chat message input. Press Enter to send, Escape to clear, / to focus"
         aria-describedby={isLoading ? 'loading-status' : 'keyboard-shortcuts'}
       />
@@ -122,7 +122,7 @@ export default function ChatInput({ onSend, isLoading, error }: ChatInputProps) 
           scale: { duration: 0.4, times: [0, 0.5, 1] },
           backgroundColor: { duration: 0.3 },
         }}
-        className="relative overflow-hidden px-6 sm:px-8 py-4 sm:py-5 bg-slate-950 dark:bg-slate-700 text-white rounded-2xl font-semibold text-sm sm:text-base transition-all hover:shadow-lg hover:shadow-teal-500/25 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+        className="relative overflow-hidden px-6 sm:px-8 py-4 sm:py-5 bg-slate-950 dark:bg-slate-700 text-white rounded-[2px] font-semibold text-sm sm:text-base transition-all hover:shadow-teal-500/25 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
         aria-label={
           buttonState === 'success'
             ? 'Message sent!'

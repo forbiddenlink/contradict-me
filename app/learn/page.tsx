@@ -76,7 +76,7 @@ export default function LearnHubPage() {
               better decisions, stronger arguments, and more nuanced thinking.
             </p>
 
-            <div className="bg-teal-50 dark:bg-teal-950/20 border border-teal-200 dark:border-teal-900 rounded-lg p-5">
+            <div className="bg-teal-50 dark:bg-teal-950/20 border border-teal-200 dark:border-teal-900 rounded-[2px] p-5">
               <h2 className="font-semibold text-slate-900 dark:text-slate-100 mb-2">
                 Who These Guides Are For
               </h2>
@@ -133,7 +133,7 @@ export default function LearnHubPage() {
           {TOPIC_GUIDES.map((guide) => (
             <article
               key={guide.slug}
-              className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm"
+              className="rounded-[2px] border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6"
             >
               <h2 className="font-display text-xl font-semibold tracking-tight mb-3">
                 {guide.title}
@@ -147,13 +147,13 @@ export default function LearnHubPage() {
               <div className="flex flex-col gap-2 text-sm">
                 <Link
                   href={`/learn/${guide.slug}`}
-                  className="inline-flex justify-center rounded-xl px-4 py-2 bg-violet-600 text-white hover:bg-violet-700 transition-colors font-medium"
+                  className="inline-flex justify-center rounded-[2px] px-4 py-2 bg-violet-600 text-white hover:bg-violet-700 transition-colors font-medium"
                 >
                   Read {guide.title}
                 </Link>
                 <Link
                   href={`/chat?message=${encodeURIComponent(guide.starterPrompt)}`}
-                  className="inline-flex justify-center rounded-xl px-4 py-2 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 hover:bg-violet-50 dark:hover:bg-violet-950/30 transition-colors font-medium"
+                  className="inline-flex justify-center rounded-[2px] px-4 py-2 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 hover:bg-violet-50 dark:hover:bg-violet-950/30 transition-colors font-medium"
                 >
                   Test This in Chat
                 </Link>
@@ -162,7 +162,7 @@ export default function LearnHubPage() {
           ))}
         </section>
 
-        <section className="mt-12 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8">
+        <section className="mt-12 rounded-[2px] border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8">
           <h2 className="font-display text-2xl font-semibold tracking-tight mb-3">
             How to Use These Guides
           </h2>

@@ -2,12 +2,9 @@
 @config "../tailwind.config.ts";
 
 @layer base {
-  :root {
-    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
-  }
-
   html {
+    /* League Gothic ships one weight: never synthesize bold or italic. */
+    font-synthesis: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -30,18 +27,27 @@
 
   /* Better focus indicators for keyboard navigation */
   *:focus-visible {
-    outline: 2px solid #0b0b0c;
+    outline: 2px solid var(--stamp);
     outline-offset: 2px;
   }
 }
 
 :root {
-  /* 2026 Deep Ocean Professional Palette */
-  --slate-950: #0b0b0c;
-  --slate-900: #141414;
-  --slate-800: #1f1f1f;
-  --slate-700: #333333;
-  --slate-600: #4a4a4a;
+  /* Legal pad: the page is the pad. Ink on yellow, ruled lines, one red margin. */
+  --pad: #f4ebb0;
+  --sheet: #fbf6d2;
+  --ink: #15130c;
+  --ink-muted: #5b5638;
+  --rule: rgba(127, 163, 199, 0.55);
+  --margin: #c0392b;
+  --margin-text: #bc382a;
+  --stamp: #1f3f8a;
+  --line: 24px;
+  --slate-950: #15130c;
+  --slate-900: #1b1a14;
+  --slate-800: #25231a;
+  --slate-700: #3a3722;
+  --slate-600: #5b5638;
 
   --teal-600: #1f1f1f;
   --teal-500: #141414;
@@ -66,32 +72,21 @@
   --gray-600: #6c757d;
   --gray-800: #343a40;
 
-  /* Glass Effects */
-  --glass-white: rgba(255, 255, 255, 0.1);
-  --glass-white-strong: rgba(255, 255, 255, 0.18);
-  --glass-dark: rgba(26, 35, 50, 0.05);
-
   /* Semantic Colors */
   --color-primary: var(--slate-800);
   --color-accent: var(--teal-500);
-  --color-background: #ffffff;
-  --color-surface: #ffffff;
+  --color-background: var(--pad);
+  --color-surface: var(--sheet);
   --color-surface-hover: #f1f5f9;
-  --color-text-primary: var(--slate-900);
+  --color-text-primary: var(--ink);
   --color-text-secondary: var(--slate-700);
-  --color-text-muted: var(--gray-600);
+  --color-text-muted: var(--ink-muted);
   --color-border: var(--gray-200);
   --color-border-hover: var(--teal-200);
   --color-success: var(--success-500);
   --color-error: var(--crimson-500);
   --color-warning: var(--amber-500);
   --color-info: #3b82f6;
-
-  /* Glassmorphism variables for 2026 design */
-  --glass-bg: rgba(255, 255, 255, 0.05);
-  --glass-bg-hover: rgba(255, 255, 255, 0.08);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-border-hover: rgba(255, 255, 255, 0.15);
 
   /* Typography */
   --text-xs: 0.75rem;
@@ -144,7 +139,8 @@
 
 @layer base {
   body {
-    @apply bg-white text-slate-900 font-sans antialiased;
+    @apply text-slate-950 font-sans antialiased;
+    background-color: var(--pad);
     font-feature-settings:
       'kern' 1,
       'liga' 1,
@@ -153,99 +149,42 @@
 
   /* Custom focus ring (better than default) */
   *:focus-visible {
-    @apply outline-none ring-2 ring-teal-500 ring-offset-2 rounded;
+    @apply outline-none ring-2 ring-offset-2;
+    --tw-ring-color: var(--stamp);
+    --tw-ring-offset-color: var(--pad);
   }
 }
 
 @layer components {
-  /* Argument Card - Enhanced Liquid Glass Effect with Noise */
+  /* Argument card: a flat ledger sheet, no blur, no shadow */
   .argument-card {
-    @apply p-6 rounded-2xl transition-all duration-500;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.78));
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
-    backdrop-filter: blur(24px) saturate(180%);
-    border: 1px solid rgba(148, 163, 184, 0.35);
-    box-shadow:
-      0 1px 3px rgba(26, 35, 50, 0.06),
-      0 8px 24px rgba(26, 35, 50, 0.1),
-      inset 0 1px 0 rgba(255, 255, 255, 0.7);
-  }
-
-  .argument-card:hover {
-    @apply -translate-y-1 scale-[1.01];
-    box-shadow:
-      0 4px 12px rgba(26, 35, 50, 0.1),
-      0 20px 60px rgba(11, 11, 12, 0.18),
-      inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    border-color: rgba(11, 11, 12, 0.45);
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.88));
-  }
-
-  /* Magnetic Button Base */
-  .btn-magnetic {
-    @apply relative overflow-hidden;
-    transition:
-      transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
-      box-shadow 0.3s ease;
-  }
-
-  .btn-magnetic:hover {
-    transform: translateY(-2px) scale(1.02);
-    box-shadow: 0 12px 24px -10px rgba(11, 11, 12, 0.3);
-  }
-
-  .btn-magnetic:active {
-    transform: translateY(0) scale(0.98);
-  }
-
-  /* Liquid Gradient Animation */
-  @keyframes liquid-shift {
-    0%,
-    100% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-  }
-
-  .bg-liquid {
-    background-size: 200% 200%;
-    animation: liquid-shift 8s ease-in-out infinite;
-  }
-
-  /* Quality Score Badge - Glassmorphic */
-  .quality-score {
-    @apply flex items-center gap-2 px-4 py-2 rounded-xl;
-    background: rgba(255, 255, 255, 0.5);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
-    backdrop-filter: blur(16px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    box-shadow:
-      0 4px 12px rgba(11, 11, 12, 0.1),
-      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    @apply p-6 transition-colors duration-200;
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-left: 2px solid var(--margin);
+    border-radius: 0;
   }
 
   /* Source Card */
   .source-card {
-    @apply p-4 rounded-xl border border-gray-200 mt-4;
-    background: rgba(26, 35, 50, 0.02);
+    @apply p-4 border border-gray-200 mt-4;
+    background: transparent;
   }
 
   /* Limitations Section */
   .limitations {
-    @apply mt-4 p-4 rounded-lg border-l-4 border-amber-500;
-    background: rgba(11, 11, 12, 0.04);
+    @apply mt-4 p-4 border-l-4 border-amber-500;
+    background: transparent;
   }
 
   /* Chat Input */
   .chat-input-field {
-    @apply w-full px-6 py-4 pr-32 text-base font-sans text-slate-900 bg-white border-2 border-gray-200 rounded-2xl outline-none transition-all duration-200 resize-none min-h-[56px] max-h-[200px];
+    @apply w-full px-6 py-4 pr-32 text-base font-sans text-slate-900 bg-white border-2 border-gray-200 outline-none transition-all duration-200 resize-none min-h-[56px] max-h-[200px];
   }
 
   .chat-input-field:focus {
     @apply border-teal-500;
-    box-shadow: 0 0 0 4px rgba(11, 11, 12, 0.1);
+    box-shadow: none;
   }
 
   /* Skeleton Loading */
@@ -455,16 +394,16 @@
   animation: pulse-ring 2s ease-in-out infinite;
 }
 
-/* Violet accent for counterarguments */
+/* Objection-stamp blue for counterarguments */
 :root {
-  --violet-700: #a82b05;
-  --violet-600: #c93509;
-  --violet-500: #e8410f;
-  --violet-400: #ff5a2d;
-  --violet-300: #ff8a66;
-  --violet-200: #ffcdbd;
-  --violet-100: #ffe6de;
-  --violet-50: #fff3ee;
+  --violet-700: #1f3f8a;
+  --violet-600: #1f3f8a;
+  --violet-500: #2a4fa3;
+  --violet-400: #6f8fd6;
+  --violet-300: #a9bdea;
+  --violet-200: #cbd7f3;
+  --violet-100: #e3eaf8;
+  --violet-50: #eef1f8;
 }
 
 /* ============================================
@@ -507,6 +446,14 @@
    Toggle by adding `class="dark"` to <html> element.
 */
 .dark {
+  --pad: #17181a;
+  --sheet: #1d1f22;
+  --ink: #f0ecd8;
+  --ink-muted: #a8a38a;
+  --rule: #2a3a4c;
+  --margin: #e0584a;
+  --margin-text: #e0584a;
+  --stamp: #a9bdea;
   --color-background: var(--slate-950);
   --color-surface: var(--slate-900);
   --color-surface-hover: var(--slate-800);
@@ -516,52 +463,24 @@
   --color-border: var(--slate-700);
   --color-border-hover: var(--teal-600);
 
-  /* Dark mode glassmorphism */
-  --glass-bg: rgba(20, 20, 20, 0.6);
-  --glass-bg-hover: rgba(31, 31, 31, 0.7);
-  --glass-border: rgba(255, 255, 255, 0.2);
-  --glass-border-hover: rgba(255, 255, 255, 0.35);
 }
 
 .dark body {
-  @apply bg-slate-950 text-slate-100;
+  @apply text-slate-100;
+  background-color: var(--pad);
 }
 
 .dark .argument-card {
-  background: linear-gradient(135deg, rgba(20, 20, 20, 0.95), rgba(31, 31, 31, 0.85));
-  border-color: rgba(255, 255, 255, 0.35);
-  box-shadow:
-    0 1px 3px rgba(0, 0, 0, 0.25),
-    0 8px 24px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
-}
-
-.dark .argument-card:hover {
-  background: linear-gradient(135deg, rgba(31, 31, 31, 0.95), rgba(42, 42, 42, 0.9));
-  border-color: rgba(255, 255, 255, 0.5);
-  box-shadow:
-    0 4px 12px rgba(0, 0, 0, 0.35),
-    0 20px 60px rgba(11, 11, 12, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-}
-
-.dark .quality-score {
-  background: rgba(31, 31, 31, 0.8);
-  border-color: rgba(255, 255, 255, 0.2);
-  box-shadow:
-    0 4px 12px rgba(0, 0, 0, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  background: var(--sheet);
 }
 
 .dark .source-card {
-  background: rgba(11, 11, 12, 0.6);
+  background: transparent;
   @apply border-slate-700;
 }
 
 .dark .limitations {
-  background: rgba(255, 255, 255, 0.06);
+  background: transparent;
   @apply border-amber-600;
 }
 
@@ -588,5 +507,126 @@
 /* The shared mid-grey passes AA on white but not on near-black; lift it in dark mode. */
 .dark .text-slate-500,
 .dark .text-gray-500 {
-  color: #a3a3a3;
+  color: #a8a38a;
+}
+
+
+/* ============================================
+   LEGAL PAD
+   Ruled lines are CSS only. Everything on a sheet sits on the 24px line grid.
+   ============================================ */
+.pad-ruled {
+  --line: 24px;
+  --pl: 4.25rem;
+  background-color: var(--sheet);
+  background-image:
+    linear-gradient(to right, transparent 0 calc(3.25rem - 3px), var(--margin) calc(3.25rem - 3px) calc(3.25rem - 1px), transparent calc(3.25rem - 1px) calc(3.25rem + 2px), var(--margin) calc(3.25rem + 2px) calc(3.25rem + 4px), transparent calc(3.25rem + 4px)),
+    repeating-linear-gradient(to bottom, transparent 0 calc(var(--line) - 1px), var(--rule) calc(var(--line) - 1px) var(--line));
+  background-attachment: local;
+}
+@media (min-width: 640px) {
+  .pad-ruled {
+    --pl: 5.25rem;
+  }
+}
+
+.pad-line {
+  line-height: var(--line, 24px);
+}
+
+/* Line numbers come from a CSS counter on the line grid, not per-line DOM. */
+.pad-gutter {
+  counter-reset: padline;
+}
+.pad-gutter .pad-row {
+  counter-increment: padline;
+  position: relative;
+}
+.pad-gutter .pad-row::before {
+  content: counter(padline);
+  position: absolute;
+  left: calc(var(--pl, 4.25rem) * -1 + 0.25rem);
+  top: 0;
+  width: 2.25rem;
+  text-align: right;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8125rem;
+  line-height: var(--line, 24px);
+  color: var(--ink-muted);
+}
+
+/* Bracketed captions: [CLAIM], [OBJECTION] */
+.caption {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: var(--line, 24px);
+  color: var(--ink-muted);
+}
+.caption::before {
+  content: '[';
+}
+.caption::after {
+  content: ']';
+}
+
+/* Stamps: bordered caps text, no icon set */
+.stamp {
+  display: inline-block;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 0.9375rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 3px 7px 2px;
+  border: 2px solid currentColor;
+  border-radius: 2px;
+  color: var(--stamp);
+  transform: rotate(-1.5deg);
+}
+.stamp-margin {
+  color: var(--margin-text);
+}
+
+/* Weak claims are struck through, not hidden. The line draws in. */
+.strike {
+  background-image: linear-gradient(var(--margin-text), var(--margin-text));
+  background-repeat: no-repeat;
+  background-position: 0 56%;
+  background-size: 100% 2px;
+  animation: strike-draw 700ms steps(14, end) 400ms both;
+}
+@keyframes strike-draw {
+  from {
+    background-size: 0 2px;
+  }
+  to {
+    background-size: 100% 2px;
+  }
+}
+
+/* The objection types in line by line at 18ms per character. --chars and --lines
+   are set inline; display only, the text is always in the DOM. */
+.typed-lines {
+  animation: typed-reveal calc(var(--chars, 40) * 18ms) steps(var(--lines, 3), end) 300ms both;
+}
+@keyframes typed-reveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strike {
+    animation: none;
+    background-size: 100% 2px;
+  }
+  .typed-lines {
+    animation: none;
+    clip-path: none;
+  }
 }

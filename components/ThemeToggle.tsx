@@ -43,7 +43,7 @@ export default function ThemeToggle({ showLabel = false }: ThemeToggleProps) {
   return (
     <m.button
       onClick={cycleTheme}
-      className="relative flex items-center justify-center rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 transition-all duration-200 group"
+      className="relative flex items-center justify-center rounded-[2px] bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 transition-all duration-200 group"
       style={{
         width: showLabel ? 'auto' : '48px',
         height: '48px',

@@ -35,9 +35,9 @@ const MODE_LABELS: Record<LabMode, string> = {
 };
 
 const inputClass =
-  'w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-3 text-sm';
+  'w-full rounded-[2px] border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-3 text-sm';
 const primaryButton =
-  'rounded-xl px-4 py-2 bg-violet-600 text-white hover:bg-violet-700 disabled:opacity-50 font-medium';
+  'rounded-[2px] px-4 py-2 bg-violet-600 text-white hover:bg-violet-700 disabled:opacity-50 font-medium';
 
 export default function QuestionLabClient() {
   const [difficulty, setDifficulty] = useState<Difficulty>(1);
@@ -151,7 +151,7 @@ export default function QuestionLabClient() {
 
   return (
     <section className="space-y-5">
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+      <div className="rounded-[2px] border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
         <p className="text-xs uppercase tracking-wide text-violet-600 dark:text-violet-400 font-semibold">
           {scenario.domain} | Difficulty {difficulty} {DIFFICULTY_LABELS[difficulty]}
         </p>
@@ -162,8 +162,8 @@ export default function QuestionLabClient() {
       <ol className="space-y-3" aria-live="polite">
         {exchanges.map((x, i) => (
           <li key={i} className="space-y-2">
-            <p className="rounded-xl bg-violet-50 dark:bg-violet-950/30 p-3 ml-8">{x.question}</p>
-            <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3">
+            <p className="rounded-[2px] bg-violet-50 dark:bg-violet-950/30 p-3 ml-8">{x.question}</p>
+            <div className="rounded-[2px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3">
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">
                 {MODE_LABELS[x.mode] ?? x.mode}
               </p>
@@ -201,7 +201,7 @@ export default function QuestionLabClient() {
       )}
 
       {diagnostic ? (
-        <div className="rounded-xl border border-violet-200 dark:border-violet-800 p-4 space-y-3">
+        <div className="rounded-[2px] border border-violet-200 dark:border-violet-800 p-4 space-y-3">
           <h3 className="font-semibold">Diagnostic</h3>
           <div>
             <p className="text-sm font-semibold">Golden Question</p>

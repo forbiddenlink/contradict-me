@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic';
 import { Message } from '@/lib/types';
 import { SkeletonCard } from '../ui/SkeletonCard';
+import RebuttalBox from './RebuttalBox';
 
 // Dynamic import for ArgumentCard - reduces initial bundle size
 const ArgumentCardEnhanced = dynamic(() => import('../arguments/ArgumentCardEnhanced'), {
@@ -67,12 +68,13 @@ export default function ChatMessage({ message, isStreaming = false }: ChatMessag
   return (
     <div className={`flex ${isUser ? 'justify-end' : 'justify-start'} animate-slide-up`}>
       <div className={`max-w-[85%] ${isUser ? 'ml-auto' : 'mr-auto'}`}>
-        {/* Message Bubble */}
+        {/* Ledger row: [YOU] / [OBJECTION] */}
+        <div className="caption mb-1">{isUser ? 'You' : 'Objection'}</div>
         <div
-          className={`rounded-2xl px-5 py-4 shadow-sm hover:shadow-md transition-shadow duration-200 ${
+          className={`px-5 py-4 border-l-2 ${
             isUser
-              ? 'bg-gradient-to-br from-teal-600 to-cyan-600 text-white'
-              : 'bg-gradient-to-br from-white/95 to-violet-50/50 dark:from-slate-800/95 dark:to-violet-950/30 backdrop-blur-sm border border-violet-100/50 dark:border-violet-900/30 text-slate-800 dark:text-slate-200'
+              ? 'bg-slate-950 text-white border-[color:var(--margin)] dark:bg-[color:var(--sheet)] dark:text-slate-100'
+              : 'bg-[color:var(--sheet)] border-[color:var(--stamp)] text-slate-950 dark:text-slate-100 font-mono'
           }`}
         >
           {isUser ? (
@@ -119,7 +121,7 @@ export default function ChatMessage({ message, isStreaming = false }: ChatMessag
                       return (
                         <div
                           key={idx}
-                          className="bg-gray-50 dark:bg-slate-900/50 rounded-xl p-4 border border-gray-200 dark:border-slate-700"
+                          className="p-4 border border-[color:var(--rule)]"
                         >
                           <div className="prose prose-sm max-w-none dark:prose-invert">
                             {section.split('\n').map((line, i) => {
@@ -133,7 +135,7 @@ export default function ChatMessage({ message, isStreaming = false }: ChatMessag
                                 return (
                                   <p
                                     key={i}
-                                    className="text-sm text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 px-3 py-2 rounded-lg mt-3"
+                                    className="text-sm text-slate-700 dark:text-slate-300 px-3 py-2 mt-3 border-t border-[color:var(--rule)]"
                                   >
                                     {cleanLine}
                                   </p>
@@ -148,7 +150,7 @@ export default function ChatMessage({ message, isStreaming = false }: ChatMessag
                                 return (
                                   <p
                                     key={i}
-                                    className="text-sm text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/30 px-3 py-2 rounded-lg mt-3 border-l-4 border-amber-400"
+                                    className="text-sm text-slate-950 dark:text-slate-100 px-3 py-2 mt-3 border-l-2 border-[color:var(--margin)]"
                                   >
                                     {renderInlineMarkdown(
                                       cleanLine.replace(/^\*\*Nuance\*\*:/, '⚠️ Nuance:')
@@ -162,7 +164,7 @@ export default function ChatMessage({ message, isStreaming = false }: ChatMessag
                                 return (
                                   <p
                                     key={i}
-                                    className="text-sm font-semibold text-emerald-600 dark:text-emerald-400 mt-2"
+                                    className="text-sm font-semibold text-[color:var(--stamp)] mt-2"
                                   >
                                     {cleanLine}
                                   </p>
@@ -216,7 +218,7 @@ export default function ChatMessage({ message, isStreaming = false }: ChatMessag
               {/* Streaming cursor at end of content */}
               {isStreaming && message.content && (
                 <span
-                  className="inline-block w-2 h-4 bg-violet-500 animate-pulse rounded-sm ml-1"
+                  className="inline-block w-2 h-4 bg-violet-500 animate-pulse ml-1"
                   aria-hidden="true"
                 />
               )}
@@ -230,6 +232,7 @@ export default function ChatMessage({ message, isStreaming = false }: ChatMessag
             {message.arguments.map((argument, index) => (
               <ArgumentCardEnhanced key={argument.objectID} argument={argument} index={index} />
             ))}
+            {!isStreaming && <RebuttalBox arguments={message.arguments} />}
           </div>
         )}
 

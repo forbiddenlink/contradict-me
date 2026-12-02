@@ -99,7 +99,7 @@ export default function ContactPage() {
           reproduce the issue quickly.
         </p>
 
-        <div className="mb-8 p-5 bg-violet-50 dark:bg-violet-950/20 border border-violet-200 dark:border-violet-900 rounded-xl">
+        <div className="mb-8 p-5 bg-violet-50 dark:bg-violet-950/20 border border-violet-200 dark:border-violet-900 rounded-[2px]">
           <h2 className="font-semibold text-slate-900 dark:text-slate-100 mb-3">What&apos;s New</h2>
           <p className="text-sm text-slate-700 dark:text-slate-300 mb-3">
             ContradictMe now includes several new features to enhance critical thinking:

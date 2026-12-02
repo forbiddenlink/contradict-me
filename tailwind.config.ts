@@ -1,17 +1,18 @@
 import type { Config } from 'tailwindcss';
 
+// Legal-pad ramp: warm ink on yellow paper. 950 is the ink, 100 the dark-mode text.
 const neutral = () => ({
-  50: '#FAFAFA',
-  100: '#F0F0F0',
-  200: '#E2E2E2',
-  300: '#C9C9C9',
-  400: '#A3A3A3',
-  500: '#6B6B6B',
-  600: '#4A4A4A',
-  700: '#333333',
-  800: '#1F1F1F',
-  900: '#141414',
-  950: '#0B0B0C',
+  50: '#FBF6D2',
+  100: '#F0ECD8',
+  200: '#E3D99A',
+  300: '#CFC58A',
+  400: '#A8A38A',
+  500: '#66613F',
+  600: '#5B5638',
+  700: '#3A3722',
+  800: '#25231A',
+  900: '#1B1A14',
+  950: '#15130C',
 });
 
 const config: Config = {
@@ -25,9 +26,14 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Two-tone system: white and near-black halves, neutral ramp for every
-        // former hue. The only chroma is `claim` (red-orange), reserved for the
-        // point of disagreement. Former violet usage (counterarguments) maps to it.
+        // Legal pad: warm neutral ramp for every former hue. `white` is the lighter
+        // inset sheet (#FBF6D2). Former violet usage (counterarguments) maps to the
+        // objection-stamp blue. `margin` red is the 2px rule only.
+        white: '#FBF6D2',
+        pad: '#F4EBB0',
+        ink: '#15130C',
+        margin: { DEFAULT: '#C0392B', text: '#BC382A', dark: '#E0584A' },
+        stamp: '#1F3F8A',
         slate: neutral(),
         gray: neutral(),
         teal: neutral(),
@@ -37,17 +43,17 @@ const config: Config = {
         indigo: neutral(),
         amber: neutral(),
         violet: {
-          950: '#2B0D05',
-          900: '#5A1A08',
-          800: '#7A2308',
-          700: '#A82B05',
-          600: '#C93509',
-          500: '#E8410F',
-          400: '#FF5A2D',
-          300: '#FF8A66',
-          200: '#FFCDBD',
-          100: '#FFE6DE',
-          50: '#FFF3EE',
+          950: '#0E1D45',
+          900: '#14295F',
+          800: '#1A3475',
+          700: '#1F3F8A',
+          600: '#1F3F8A',
+          500: '#2A4FA3',
+          400: '#6F8FD6',
+          300: '#A9BDEA',
+          200: '#CBD7F3',
+          100: '#E3EAF8',
+          50: '#EEF1F8',
         },
         success: {
           500: '#10B981',

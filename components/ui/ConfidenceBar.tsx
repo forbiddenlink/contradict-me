@@ -90,7 +90,7 @@ export default function ConfidenceBar({
         {/* Animated Fill */}
         {animated ? (
           <m.div
-            className={`confidence-bar-fill ${sizeClass.bar} bg-gradient-to-r ${style.gradient}`}
+            className={`confidence-bar-fill ${sizeClass.bar}  ${style.gradient}`}
             initial={{ width: 0 }}
             animate={{ width: `${score}%` }}
             transition={{
@@ -104,7 +104,7 @@ export default function ConfidenceBar({
           />
         ) : (
           <div
-            className={`confidence-bar-fill ${sizeClass.bar} bg-gradient-to-r ${style.gradient}`}
+            className={`confidence-bar-fill ${sizeClass.bar}  ${style.gradient}`}
             style={{
               width: `${score}%`,
               boxShadow: `0 0 12px ${style.glow}, inset 0 1px 0 rgba(255, 255, 255, 0.4)`,
@@ -132,7 +132,7 @@ export default function ConfidenceBar({
 
         .confidence-bar-track {
           @apply relative w-full rounded-full overflow-hidden;
-          @apply backdrop-blur-sm;
+          @apply;
           @apply border border-slate-200/50 dark:border-slate-700/50;
         }
 

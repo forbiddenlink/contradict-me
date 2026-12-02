@@ -183,7 +183,7 @@ export default function ShareModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50"
+            className="fixed inset-0 bg-black/50 z-50"
           />
 
           {/* Modal */}
@@ -199,7 +199,7 @@ export default function ShareModal({
               role="dialog"
               aria-modal="true"
               aria-labelledby="share-modal-title"
-              className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-md border border-gray-200 dark:border-slate-700"
+              className="bg-white dark:bg-slate-900 rounded-[2px] w-full max-w-md border border-gray-200 dark:border-slate-700"
             >
               {/* Header */}
               <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-slate-700">
@@ -223,7 +223,7 @@ export default function ShareModal({
               {/* Content */}
               <div className="p-6 space-y-4">
                 {/* Title */}
-                <div className="p-3 bg-gray-50 dark:bg-slate-800 rounded-lg">
+                <div className="p-3 bg-gray-50 dark:bg-slate-800 rounded-[2px]">
                   <p className="text-sm text-slate-600 dark:text-slate-400 mb-1">Conversation:</p>
                   <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
                     {conversationTitle}

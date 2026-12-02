@@ -17,11 +17,11 @@ interface Turn {
 }
 
 const inputClass =
-  'w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-3 text-sm';
+  'w-full rounded-[2px] border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-3 text-sm';
 const primaryButton =
-  'rounded-xl px-4 py-2 bg-violet-600 text-white hover:bg-violet-700 disabled:opacity-50 font-medium';
+  'rounded-[2px] px-4 py-2 bg-violet-600 text-white hover:bg-violet-700 disabled:opacity-50 font-medium';
 const secondaryButton =
-  'rounded-xl px-4 py-2 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 disabled:opacity-50 font-medium';
+  'rounded-[2px] px-4 py-2 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 disabled:opacity-50 font-medium';
 
 export default function CoachClient() {
   const [material, setMaterial] = useState('');
@@ -184,8 +184,8 @@ export default function CoachClient() {
             key={i}
             className={
               t.role === 'assistant'
-                ? 'rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4'
-                : 'rounded-xl bg-violet-50 dark:bg-violet-950/30 p-4 ml-8'
+                ? 'rounded-[2px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4'
+                : 'rounded-[2px] bg-violet-50 dark:bg-violet-950/30 p-4 ml-8'
             }
           >
             {t.content}

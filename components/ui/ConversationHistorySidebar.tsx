@@ -199,7 +199,7 @@ export function ConversationHistorySidebar({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 md:hidden"
+            className="fixed inset-0 bg-black/50 z-40 md:hidden"
           />
 
           {/* Sidebar */}
@@ -254,7 +254,7 @@ export function ConversationHistorySidebar({
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Search conversations..."
-                    className="w-full pl-10 pr-4 py-2 bg-muted rounded-lg border border-border focus:outline-none focus:ring-2 focus:ring-primary"
+                    className="w-full pl-10 pr-4 py-2 bg-muted rounded-[2px] border border-border focus:outline-none focus:ring-2 focus:ring-primary"
                     autoFocus
                   />
                   {isSearching && (
@@ -520,7 +520,7 @@ function ConversationItem({
     <div className="relative group">
       <button
         onClick={() => onSelect(conversation.id)}
-        className={`w-full text-left px-3 py-2 rounded-lg transition-colors ${
+        className={`w-full text-left px-3 py-2 rounded-[2px] transition-colors ${
           isActive ? 'bg-primary/10 text-primary' : 'hover:bg-muted text-foreground'
         }`}
       >
@@ -562,7 +562,7 @@ function ConversationItem({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -10 }}
             transition={{ duration: 0.15 }}
-            className="absolute right-2 top-full mt-1 w-48 bg-popover border border-border rounded-lg shadow-lg z-10 py-1"
+            className="absolute right-2 top-full mt-1 w-48 bg-popover border border-border rounded-[2px] z-10 py-1"
           >
             <button
               onClick={() => onRename(conversation.id, conversation.title)}

@@ -65,7 +65,7 @@ export default function AuthorBioPage() {
 
         <header className="mb-12">
           <div className="flex flex-col sm:flex-row gap-8 items-start mb-6">
-            <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-slate-950 dark:bg-slate-700 flex items-center justify-center text-white text-5xl font-bold shadow-lg">
+            <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-slate-950 dark:bg-slate-700 flex items-center justify-center text-white text-5xl font-bold">
               {DEFAULT_AUTHOR.split(' ')
                 .map((n) => n[0])
                 .join('')}
@@ -147,7 +147,7 @@ export default function AuthorBioPage() {
             Notable Projects
           </h2>
           <div className="space-y-4">
-            <article className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+            <article className="rounded-[2px] border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
               <h3 className="font-semibold text-lg mb-2">{SITE_NAME}</h3>
               <p className="text-slate-700 dark:text-slate-300 mb-3">
                 An AI system that challenges beliefs with research-backed counterarguments. Built
@@ -173,7 +173,7 @@ export default function AuthorBioPage() {
           <h2 className="font-display text-2xl font-semibold tracking-tight mb-4">
             Development Philosophy
           </h2>
-          <div className="rounded-2xl border border-teal-200 dark:border-teal-900 bg-teal-50/50 dark:bg-teal-950/20 p-6">
+          <div className="rounded-[2px] border border-teal-200 dark:border-teal-900 bg-teal-50/50 dark:bg-teal-950/20 p-6">
             <ul className="space-y-3 text-base text-slate-700 dark:text-slate-300">
               <li className="flex gap-3">
                 <span className="text-teal-600 dark:text-teal-400 font-bold">→</span>
@@ -214,7 +214,7 @@ export default function AuthorBioPage() {
               href="https://github.com/forbiddenlink"
               target="_blank"
               rel="noopener noreferrer me"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-violet-300 dark:hover:border-violet-600 transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] border border-slate-200 dark:border-slate-700 hover:border-violet-300 dark:hover:border-violet-600 transition-colors"
             >
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path
@@ -227,7 +227,7 @@ export default function AuthorBioPage() {
             </a>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-violet-600 text-white hover:bg-violet-700 transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] bg-violet-600 text-white hover:bg-violet-700 transition-colors"
             >
               <svg
                 className="w-5 h-5"
@@ -253,7 +253,7 @@ export default function AuthorBioPage() {
           <div className="grid sm:grid-cols-2 gap-4">
             <Link
               href="/about"
-              className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-violet-300 dark:hover:border-violet-700 transition-colors"
+              className="rounded-[2px] border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-violet-300 dark:hover:border-violet-700 transition-colors"
             >
               <h3 className="font-semibold mb-1">About {SITE_NAME}</h3>
               <p className="text-sm text-slate-700 dark:text-slate-300">
@@ -263,7 +263,7 @@ export default function AuthorBioPage() {
             </Link>
             <Link
               href="/learn"
-              className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-violet-300 dark:hover:border-violet-700 transition-colors"
+              className="rounded-[2px] border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-violet-300 dark:hover:border-violet-700 transition-colors"
             >
               <h3 className="font-semibold mb-1">Topic Guides</h3>
               <p className="text-sm text-slate-700 dark:text-slate-300">

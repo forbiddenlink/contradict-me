@@ -42,7 +42,7 @@ export default function LoadingSkeleton({ variant = 'chat' }: LoadingSkeletonPro
         {[1, 2, 3].map((i) => (
           <div
             key={i}
-            className="p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl"
+            className="p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2px]"
           >
             <div className="h-10 bg-slate-200 dark:bg-slate-800 rounded w-16 mb-2" />
             <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded w-24" />
@@ -54,7 +54,7 @@ export default function LoadingSkeleton({ variant = 'chat' }: LoadingSkeletonPro
 
   // Default card variant
   return (
-    <div className="p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl space-y-4 animate-pulse">
+    <div className="p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2px] space-y-4 animate-pulse">
       <div className="h-6 bg-slate-200 dark:bg-slate-800 rounded w-3/4" />
       <div className="space-y-2">
         <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded w-full" />

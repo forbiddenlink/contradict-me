@@ -97,11 +97,11 @@ export default function ThinkingIndicator({
 
       <style jsx>{`
         .thinking-indicator-wrapper {
-          @apply flex items-center gap-4 p-4 rounded-xl;
-          @apply bg-gradient-to-br from-violet-50/80 to-purple-50/60;
+          @apply flex items-center gap-4 p-4 rounded-[2px];
+          @apply  from-violet-50/80 to-purple-50/60;
           @apply dark:from-violet-950/40 dark:to-purple-900/30;
           @apply border border-violet-200/50 dark:border-violet-700/30;
-          @apply backdrop-blur-sm;
+          @apply;
         }
 
         .thinking-blob-container {

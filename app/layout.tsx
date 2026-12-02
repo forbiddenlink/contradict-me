@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Syne, Inter, JetBrains_Mono } from 'next/font/google';
+import { League_Gothic, Albert_Sans, Cutive_Mono } from 'next/font/google';
 import './globals.css';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import { ThemeProvider } from '@/components/ThemeProvider';
@@ -12,23 +12,26 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import { NuqsAdapter } from 'nuqs/adapters/next/app';
 import { PostHogProvider } from '@/components/PostHogProvider';
 
-// Display face: Syne, wide and heavy, for the two-tone claim/counter headlines
-const syne = Syne({
+// Display: League Gothic for captions and headlines (one weight, OFL).
+const leagueGothic = League_Gothic({
   subsets: ['latin'],
   variable: '--font-display',
-  weight: ['600', '700', '800'],
+  weight: '400',
   display: 'swap',
 });
 
-const inter = Inter({
+// Body: Albert Sans.
+const albertSans = Albert_Sans({
   subsets: ['latin'],
   variable: '--font-sans',
   display: 'swap',
 });
 
-const jetbrainsMono = JetBrains_Mono({
+// Objection transcript: Cutive Mono, a typewriter face.
+const cutiveMono = Cutive_Mono({
   subsets: ['latin'],
   variable: '--font-mono',
+  weight: '400',
   display: 'swap',
 });
 
@@ -38,7 +41,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#0B0B0C',
+  themeColor: '#F4EBB0',
 };
 
 export const metadata: Metadata = {
@@ -106,7 +109,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${leagueGothic.variable} ${albertSans.variable} ${cutiveMono.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -116,11 +119,11 @@ export default function RootLayout({
         <link rel="preconnect" href="https://vitals.vercel-analytics.com" />
         <link rel="dns-prefetch" href="https://vercel.live" />
       </head>
-      <body className="antialiased bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300">
+      <body className="antialiased bg-pad dark:bg-slate-950 text-slate-950 dark:text-slate-100 transition-colors duration-300">
         {/* Skip link for accessibility - keyboard navigation */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-slate-950 focus:text-white focus:rounded-lg focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-slate-950 focus:text-white focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2"
         >
           Skip to main content
         </a>

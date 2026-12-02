@@ -21,7 +21,7 @@ export default function NotFound() {
         <div className="flex flex-wrap gap-3 justify-center mb-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-slate-950 dark:bg-slate-700 text-white rounded-xl font-semibold hover:shadow-lg hover:-translate-y-0.5 transition-all"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-slate-950 dark:bg-slate-700 text-white rounded-[2px] font-semibold hover:-translate-y-0.5 transition-all"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
@@ -35,7 +35,7 @@ export default function NotFound() {
           </Link>
           <Link
             href="/chat"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-semibold rounded-xl border-2 border-slate-300 dark:border-slate-700 hover:border-teal-400 dark:hover:border-teal-600 transition-all"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-semibold rounded-[2px] border-2 border-slate-300 dark:border-slate-700 hover:border-teal-400 dark:hover:border-teal-600 transition-all"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
@@ -58,7 +58,7 @@ export default function NotFound() {
               <Link
                 key={topic.href}
                 href={topic.href}
-                className="px-4 py-2 text-sm bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg hover:bg-teal-100 dark:hover:bg-teal-900/30 hover:text-teal-700 dark:hover:text-teal-400 transition-colors border border-slate-200 dark:border-slate-700"
+                className="px-4 py-2 text-sm bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-[2px] hover:bg-teal-100 dark:hover:bg-teal-900/30 hover:text-teal-700 dark:hover:text-teal-400 transition-colors border border-slate-200 dark:border-slate-700"
               >
                 {topic.title}
               </Link>
@@ -69,7 +69,7 @@ export default function NotFound() {
         <div className="mt-8 pt-8 border-t border-slate-200 dark:border-slate-800">
           <p className="text-xs text-slate-500 dark:text-slate-500">
             Need help?{' '}
-            <Link href="/contact" className="text-teal-600 dark:text-teal-400 hover:underline">
+            <Link href="/contact" className="inline-flex items-center min-h-11 text-teal-600 dark:text-teal-400 hover:underline">
               Contact us
             </Link>
           </p>
