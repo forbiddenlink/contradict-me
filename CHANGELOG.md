@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/forbiddenlink/contradict-me/compare/v1.2.5...v1.3.0) (2026-12-02)
+
+
+### Features
+
+* **ui:** legal-pad redesign, real home example, rebuttal scorer ([#180](https://github.com/forbiddenlink/contradict-me/issues/180)) ([fc73a26](https://github.com/forbiddenlink/contradict-me/commit/fc73a2636b8743f0dcda172e3c0fb0ce8baf545a))
+
 ## [1.2.5](https://github.com/forbiddenlink/contradict-me/compare/v1.2.4...v1.2.5) (2026-12-01)
 
 
