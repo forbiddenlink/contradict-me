@@ -145,13 +145,13 @@ export default function CitationTooltip({ source, index, snippet }: CitationTool
         .citation-number {
           @apply inline-flex items-center justify-center;
           @apply text-[10px] font-bold;
-          @apply px-1.5 py-0.5 rounded-md;
-          @apply bg-gradient-to-br from-violet-500/90 to-violet-600/90;
+          @apply px-1.5 py-0.5 rounded-[2px];
+          @apply  from-violet-500/90 to-violet-600/90;
           @apply text-white;
-          @apply shadow-sm;
+          @apply;
           @apply transition-all duration-200;
           @apply hover:from-violet-600 hover:to-violet-700;
-          @apply hover:shadow-md hover:scale-110;
+          @apply hover:scale-110;
           @apply dark:from-violet-400/90 dark:to-violet-500/90;
         }
 
@@ -164,7 +164,7 @@ export default function CitationTooltip({ source, index, snippet }: CitationTool
 
         .citation-tooltip-border {
           @apply absolute inset-0;
-          @apply rounded-xl;
+          @apply rounded-[2px];
           background: linear-gradient(
             135deg,
             rgba(139, 92, 246, 0.4) 0%,
@@ -177,11 +177,11 @@ export default function CitationTooltip({ source, index, snippet }: CitationTool
 
         .citation-tooltip-content {
           @apply relative;
-          @apply p-4 rounded-xl;
+          @apply p-4 rounded-[2px];
           @apply bg-white/95 dark:bg-slate-800/95;
-          @apply backdrop-blur-xl;
+          @apply;
           @apply border border-violet-200/50 dark:border-violet-700/50;
-          @apply shadow-xl;
+          @apply;
           box-shadow:
             0 10px 40px rgba(139, 92, 246, 0.15),
             0 4px 12px rgba(0, 0, 0, 0.1),
@@ -197,7 +197,7 @@ export default function CitationTooltip({ source, index, snippet }: CitationTool
 
         .citation-badge {
           @apply inline-flex items-center gap-1;
-          @apply px-2 py-0.5 rounded-md;
+          @apply px-2 py-0.5 rounded-[2px];
           @apply bg-violet-100 dark:bg-violet-900/40;
           @apply text-violet-700 dark:text-violet-300;
           @apply text-xs font-semibold;

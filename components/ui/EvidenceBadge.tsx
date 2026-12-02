@@ -13,7 +13,7 @@ export default function EvidenceBadge({ strength, type, animated = true }: Evide
   const strengthStyles = {
     strong: {
       container:
-        'bg-gradient-to-br from-emerald-100 to-emerald-50 dark:from-emerald-900/40 dark:to-emerald-800/30',
+        ' from-emerald-100 to-emerald-50 dark:from-emerald-900/40 dark:to-emerald-800/30',
       border: 'border-emerald-400/60 dark:border-emerald-500/40',
       text: 'text-emerald-800 dark:text-emerald-200',
       icon: '●',
@@ -22,7 +22,7 @@ export default function EvidenceBadge({ strength, type, animated = true }: Evide
     },
     moderate: {
       container:
-        'bg-gradient-to-br from-amber-100 to-amber-50 dark:from-amber-900/40 dark:to-amber-800/30',
+        ' from-amber-100 to-amber-50 dark:from-amber-900/40 dark:to-amber-800/30',
       border: 'border-amber-400/60 dark:border-amber-500/40 border-dashed',
       text: 'text-amber-800 dark:text-amber-200',
       icon: '◐',
@@ -31,7 +31,7 @@ export default function EvidenceBadge({ strength, type, animated = true }: Evide
     },
     weak: {
       container:
-        'bg-gradient-to-br from-slate-100 to-slate-50 dark:from-slate-800/40 dark:to-slate-700/30',
+        ' from-slate-100 to-slate-50 dark:from-slate-800/40 dark:to-slate-700/30',
       border: 'border-slate-400/60 dark:border-slate-500/40 border-dashed',
       text: 'text-slate-700 dark:text-slate-300',
       icon: '○',
@@ -201,7 +201,7 @@ export default function EvidenceBadge({ strength, type, animated = true }: Evide
 const styles = `
   .evidence-badge {
     @apply relative inline-flex items-center gap-2;
-    @apply px-3 py-1.5 rounded-lg;
+    @apply px-3 py-1.5 rounded-[2px];
     @apply text-xs font-semibold;
     @apply border;
     @apply transition-all duration-200;

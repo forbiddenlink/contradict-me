@@ -32,7 +32,7 @@ export function ScrollToTop() {
           exit={{ opacity: 0, scale: 0 }}
           transition={{ duration: 0.2 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-gradient-to-r from-violet-600 to-violet-700 text-white shadow-lg hover:shadow-xl hover:from-violet-700 hover:to-violet-800 transition-all z-50 flex items-center justify-center"
+          className="fixed bottom-8 right-8 w-12 h-12 rounded-full  from-violet-600 to-violet-700 text-white hover:from-violet-700 hover:to-violet-800 transition-all z-50 flex items-center justify-center"
           aria-label="Scroll to top"
           title="Back to top"
         >

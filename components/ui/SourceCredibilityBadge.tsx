@@ -81,7 +81,7 @@ export default function SourceCredibilityBadge({
       transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
       className={`
         credibility-badge
-        bg-gradient-to-br ${style.bg}
+         ${style.bg}
         ${style.border}
       `}
     >
@@ -151,7 +151,7 @@ export default function SourceCredibilityBadge({
 
       <style jsx>{`
         .credibility-badge {
-          @apply relative p-4 rounded-xl;
+          @apply relative p-4 rounded-[2px];
           @apply border;
           @apply overflow-hidden;
           box-shadow:
@@ -185,7 +185,7 @@ export default function SourceCredibilityBadge({
 
         .credibility-micro-badge {
           @apply inline-flex items-center gap-1;
-          @apply px-2 py-0.5 rounded-md;
+          @apply px-2 py-0.5 rounded-[2px];
           @apply text-[10px] font-semibold;
           @apply border;
           @apply transition-all duration-200;

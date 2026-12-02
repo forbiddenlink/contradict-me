@@ -35,10 +35,10 @@ function StatCard({ icon, label, value, description, color, delay = 0 }: StatCar
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, delay }}
-      className="relative p-6 bg-gradient-to-br from-white/90 to-white/70 dark:from-slate-800/90 dark:to-slate-900/70 backdrop-blur-sm border border-slate-200/60 dark:border-slate-700/60 rounded-2xl shadow-sm hover:shadow-md transition-shadow"
+      className="relative p-6  from-white/90 to-white/70 dark:from-slate-800/90 dark:to-slate-900/70 border border-slate-200/60 dark:border-slate-700/60 rounded-[2px] transition-shadow"
     >
       <div className="flex items-start justify-between mb-4">
-        <div className={`p-3 rounded-xl ${color} shadow-sm`}>{icon}</div>
+        <div className={`p-3 rounded-[2px] ${color}`}>{icon}</div>
       </div>
       <p className="text-3xl font-bold text-slate-900 dark:text-white mb-1">{value}</p>
       <p className="text-sm font-medium text-slate-600 dark:text-slate-400 mb-1">{label}</p>
@@ -73,7 +73,7 @@ function TagCloud({ tags }: { tags: TagCloudItem[] }) {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.2, delay: index * 0.03 }}
-            className="px-3 py-1.5 bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800/50 rounded-lg text-violet-700 dark:text-violet-300 font-medium"
+            className="px-3 py-1.5 bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800/50 rounded-[2px] text-violet-700 dark:text-violet-300 font-medium"
             style={{ fontSize: `${size}rem` }}
           >
             {item.tag}
@@ -101,7 +101,7 @@ function AchievementBadge({ achievement }: { achievement: Achievement }) {
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.3 }}
-      className={`relative p-4 rounded-xl border ${
+      className={`relative p-4 rounded-[2px] border ${
         achievement.unlocked
           ? 'bg-slate-50 dark:bg-slate-900 border-amber-300 dark:border-amber-700/50'
           : 'bg-slate-100/50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 opacity-60'
@@ -109,7 +109,7 @@ function AchievementBadge({ achievement }: { achievement: Achievement }) {
     >
       <div className="flex items-start gap-3">
         <div
-          className={`p-2 rounded-lg ${
+          className={`p-2 rounded-[2px] ${
             achievement.unlocked
               ? 'bg-amber-200 dark:bg-amber-900/50 text-amber-700 dark:text-amber-400'
               : 'bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-400'
@@ -234,7 +234,7 @@ export default function AnalyticsDashboard() {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-slate-950">
       {/* Header */}
-      <header className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm border-b border-gray-200 dark:border-slate-800 px-6 py-4 sticky top-0 z-10">
+      <header className="bg-white/80 dark:bg-slate-900/80 border-b border-gray-200 dark:border-slate-800 px-6 py-4 sticky top-0 z-10">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Sparkles className="w-6 h-6 text-violet-500" />
@@ -242,7 +242,7 @@ export default function AnalyticsDashboard() {
           </div>
           <Link
             href="/chat"
-            className="px-4 py-2 bg-slate-950 dark:bg-slate-700 text-white rounded-lg font-medium hover:shadow-lg transition-shadow"
+            className="px-4 py-2 bg-slate-950 dark:bg-slate-700 text-white rounded-[2px] font-medium transition-shadow"
           >
             Back to Chat
           </Link>
@@ -300,7 +300,7 @@ export default function AnalyticsDashboard() {
             <Tag className="w-5 h-5 text-slate-600 dark:text-slate-400" />
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">Topics Explored</h2>
           </div>
-          <div className="p-6 bg-white/90 dark:bg-slate-800/90 backdrop-blur-sm border border-slate-200 dark:border-slate-700 rounded-2xl">
+          <div className="p-6 bg-white/90 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 rounded-[2px]">
             <TagCloud tags={tagCounts} />
           </div>
         </m.section>
@@ -344,7 +344,7 @@ export default function AnalyticsDashboard() {
             </p>
             <Link
               href="/chat"
-              className="inline-block px-6 py-3 bg-slate-950 dark:bg-slate-700 text-white rounded-lg font-medium hover:shadow-lg transition-shadow"
+              className="inline-block px-6 py-3 bg-slate-950 dark:bg-slate-700 text-white rounded-[2px] font-medium transition-shadow"
             >
               Start Chatting →
             </Link>

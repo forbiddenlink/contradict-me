@@ -708,11 +708,11 @@ export default function ChatInterface({ initialMessage }: Readonly<ChatInterface
 
       <div className="flex flex-col h-screen">
         {/* Header with sidebar toggle, theme toggle, and share button */}
-        <div className="border-b border-gray-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md px-4 py-3 flex items-center justify-between sticky top-0 z-20">
+        <div className="border-b border-gray-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 px-4 py-3 flex items-center justify-between sticky top-0 z-20">
           <div className="flex items-center gap-2">
             <button
               onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-              className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
+              className="p-2 rounded-[2px] hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
               aria-label="Toggle conversation history"
             >
               <Menu className="w-5 h-5 text-slate-600 dark:text-slate-400" />
@@ -724,7 +724,7 @@ export default function ChatInterface({ initialMessage }: Readonly<ChatInterface
             {currentConversationId && hasUserMessages && (
               <button
                 onClick={() => setIsShareModalOpen(true)}
-                className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
+                className="p-2 rounded-[2px] hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
                 aria-label="Share conversation"
               >
                 <Share2 className="w-5 h-5 text-slate-600 dark:text-slate-400" />
@@ -780,7 +780,7 @@ export default function ChatInterface({ initialMessage }: Readonly<ChatInterface
           {error && !isLoading && (
             <div className="flex justify-center animate-slide-up">
               <div
-                className="bg-red-50/90 dark:bg-red-950/50 backdrop-blur-sm border border-red-200 dark:border-red-800/50 rounded-2xl px-5 py-4 shadow-sm max-w-md"
+                className="bg-red-50/90 dark:bg-red-950/50 border border-red-200 dark:border-red-800/50 rounded-[2px] px-5 py-4 max-w-md"
                 role="alert"
                 aria-live="assertive"
               >
@@ -856,7 +856,7 @@ export default function ChatInterface({ initialMessage }: Readonly<ChatInterface
                 <m.button
                   key={item.label}
                   onClick={() => handleSuggestedPrompt(item.prompt)}
-                  className="group px-4 py-2.5 bg-gradient-to-br from-white/80 to-white/60 dark:from-slate-800/80 dark:to-slate-900/60 backdrop-blur-md border border-gray-200/60 dark:border-slate-700/60 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:from-violet-50 hover:to-white dark:hover:from-violet-950/30 dark:hover:to-slate-800 hover:border-violet-300 dark:hover:border-violet-500/50 hover:shadow-md hover:shadow-violet-200/50 dark:hover:shadow-violet-900/30 hover:text-violet-700 dark:hover:text-violet-300 transition-all flex items-center gap-2"
+                  className="group px-4 py-2.5  from-white/80 to-white/60 dark:from-slate-800/80 dark:to-slate-900/60 border border-gray-200/60 dark:border-slate-700/60 rounded-[2px] text-sm font-medium text-slate-700 dark:text-slate-300 hover:from-violet-50 hover:to-white dark:hover:from-violet-950/30 dark:hover:to-slate-800 hover:border-violet-300 dark:hover:border-violet-500/50 hover:shadow-violet-200/50 dark:hover:shadow-violet-900/30 hover:text-violet-700 dark:hover:text-violet-300 transition-all flex items-center gap-2"
                   aria-label={`${item.category}: ${item.label}`}
                   variants={promptVariants}
                   whileHover="hover"

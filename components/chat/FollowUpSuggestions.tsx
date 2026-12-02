@@ -200,7 +200,7 @@ export default function FollowUpSuggestions({
           <m.button
             key={`${suggestion}-${index}`}
             onClick={() => onSelectQuestion(suggestion)}
-            className="group relative px-4 py-2.5 bg-gradient-to-br from-white/90 to-white/70 dark:from-slate-800/90 dark:to-slate-900/70 backdrop-blur-sm border border-slate-200/60 dark:border-slate-700/60 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:from-violet-50 hover:to-teal-50 dark:hover:from-violet-950/30 dark:hover:to-teal-950/30 hover:border-violet-300 dark:hover:border-violet-500/50 hover:shadow-md hover:shadow-violet-200/30 dark:hover:shadow-violet-900/20 hover:text-violet-700 dark:hover:text-violet-300 transition-all duration-200 flex items-center gap-2"
+            className="group relative px-4 py-2.5  from-white/90 to-white/70 dark:from-slate-800/90 dark:to-slate-900/70 border border-slate-200/60 dark:border-slate-700/60 rounded-[2px] text-sm font-medium text-slate-700 dark:text-slate-300 hover:from-violet-50 hover:to-teal-50 dark:hover:from-violet-950/30 dark:hover:to-teal-950/30 hover:border-violet-300 dark:hover:border-violet-500/50 hover:shadow-violet-200/30 dark:hover:shadow-violet-900/20 hover:text-violet-700 dark:hover:text-violet-300 transition-all duration-200 flex items-center gap-2"
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.2, delay: index * 0.05 }}

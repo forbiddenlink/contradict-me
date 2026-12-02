@@ -282,7 +282,7 @@ export default function AboutPage() {
           </p>
         </section>
 
-        <section className="mb-10 p-6 rounded-2xl border border-violet-200 dark:border-violet-900 bg-violet-50/30 dark:bg-violet-950/10">
+        <section className="mb-10 p-6 rounded-[2px] border border-violet-200 dark:border-violet-900 bg-violet-50/30 dark:bg-violet-950/10">
           <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-tight mb-4">
             About the Creator
           </h2>

@@ -37,7 +37,7 @@ export default function ChatPageClient({ initialMessage }: { initialMessage: str
       </Script>
 
       {/* Header */}
-      <header className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm border-b border-gray-200 dark:border-slate-800 px-6 py-4">
+      <header className="bg-white/80 dark:bg-slate-900/80 border-b border-gray-200 dark:border-slate-800 px-6 py-4">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <div className="flex items-center space-x-3">
             <Link href="/" className="flex items-center space-x-1">
@@ -86,7 +86,7 @@ export default function ChatPageClient({ initialMessage }: { initialMessage: str
             think more critically.
           </p>
 
-          <div className="bg-violet-50 dark:bg-violet-950/20 border border-violet-200 dark:border-violet-900 rounded-lg p-4">
+          <div className="bg-violet-50 dark:bg-violet-950/20 border border-violet-200 dark:border-violet-900 rounded-[2px] p-4">
             <h2 className="font-semibold text-slate-900 dark:text-slate-100 mb-2">
               How to Get Better Results
             </h2>
@@ -113,7 +113,7 @@ export default function ChatPageClient({ initialMessage }: { initialMessage: str
             This approach helps you understand opposing positions as deeply as your own.
           </p>
 
-          <div className="bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg p-4">
+          <div className="bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-[2px] p-4">
             <h2 className="font-semibold text-slate-900 dark:text-slate-100 mb-2">
               What to Expect
             </h2>
@@ -161,7 +161,7 @@ export default function ChatPageClient({ initialMessage }: { initialMessage: str
       </main>
 
       {/* Footer */}
-      <footer className="bg-white/60 dark:bg-slate-900/60 backdrop-blur-sm border-t border-gray-200 dark:border-slate-800 px-6 py-3">
+      <footer className="bg-white/60 dark:bg-slate-900/60 border-t border-gray-200 dark:border-slate-800 px-6 py-3">
         <div className="max-w-4xl mx-auto text-center text-sm text-gray-600 dark:text-slate-400">
           <nav
             className="mb-2 flex justify-center gap-4 text-xs sm:text-sm"

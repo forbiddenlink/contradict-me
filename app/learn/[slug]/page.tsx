@@ -116,11 +116,11 @@ export default async function TopicGuidePage({ params }: TopicPageProps) {
       />
       <div className="max-w-4xl mx-auto px-6 py-12 sm:py-16">
         <nav className="text-sm text-slate-700 dark:text-slate-300 mb-6" aria-label="Breadcrumb">
-          <Link href="/" className="hover:underline">
+          <Link href="/" className="inline-flex items-center min-h-6 py-1 hover:underline">
             Home
           </Link>{' '}
           /{' '}
-          <Link href="/learn" className="hover:underline">
+          <Link href="/learn" className="inline-flex items-center min-h-6 py-1 hover:underline">
             Learn
           </Link>{' '}
           / <span className="text-slate-800 dark:text-slate-200">{guide.title}</span>
@@ -130,7 +130,7 @@ export default async function TopicGuidePage({ params }: TopicPageProps) {
           <p className="text-xs uppercase tracking-wide font-semibold text-violet-600 dark:text-violet-400 mb-3">
             Counterargument Guide
           </p>
-          <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-4">
+          <h1 className="font-display text-4xl sm:text-5xl uppercase tracking-[0.01em] mb-4">
             {guide.seoTitle}
           </h1>
           <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed mb-4">
@@ -154,7 +154,7 @@ export default async function TopicGuidePage({ params }: TopicPageProps) {
           </p>
         </header>
 
-        <section className="rounded-2xl border border-violet-200 dark:border-violet-900 bg-violet-50/70 dark:bg-violet-950/20 p-6 mb-8">
+        <section className="rounded-[2px] border border-violet-200 dark:border-violet-900 bg-[color:var(--sheet)] p-6 mb-8">
           <h2 className="font-display text-xl font-semibold mb-2">Belief Being Tested</h2>
           <p className="text-slate-700 dark:text-slate-300">{guide.beliefToChallenge}</p>
         </section>
@@ -167,7 +167,7 @@ export default async function TopicGuidePage({ params }: TopicPageProps) {
             {guide.counterarguments.map((item) => (
               <article
                 key={item.title}
-                className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6"
+                className="rounded-[2px] border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6"
               >
                 <h3 className="font-semibold text-lg mb-2">{item.title}</h3>
                 <p className="text-slate-700 dark:text-slate-300 mb-3">{item.summary}</p>
@@ -182,7 +182,7 @@ export default async function TopicGuidePage({ params }: TopicPageProps) {
           </div>
         </section>
 
-        <section className="mb-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+        <section className="mb-8 rounded-[2px] border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
           <h2 className="font-display text-2xl font-semibold mb-4">
             Questions to Pressure-Test Your View
           </h2>
@@ -193,7 +193,7 @@ export default async function TopicGuidePage({ params }: TopicPageProps) {
           </ul>
         </section>
 
-        <section className="mb-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+        <section className="mb-8 rounded-[2px] border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
           <h2 className="font-display text-2xl font-semibold mb-4">
             Primary Source Types & Further Reading
           </h2>
@@ -215,7 +215,7 @@ export default async function TopicGuidePage({ params }: TopicPageProps) {
                       href="https://www.oecd.org/future-of-work/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-violet-600 dark:text-violet-400 hover:underline"
+                      className="inline-flex items-center min-h-6 py-1 text-violet-600 dark:text-violet-400 underline underline-offset-2"
                     >
                       OECD Future of Work
                     </a>{' '}
@@ -227,7 +227,7 @@ export default async function TopicGuidePage({ params }: TopicPageProps) {
                       href="https://www.nber.org/papers"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-violet-600 dark:text-violet-400 hover:underline"
+                      className="inline-flex items-center min-h-6 py-1 text-violet-600 dark:text-violet-400 underline underline-offset-2"
                     >
                       NBER Working Papers
                     </a>{' '}
@@ -239,7 +239,7 @@ export default async function TopicGuidePage({ params }: TopicPageProps) {
                       href="https://web.stanford.edu/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-violet-600 dark:text-violet-400 hover:underline"
+                      className="inline-flex items-center min-h-6 py-1 text-violet-600 dark:text-violet-400 underline underline-offset-2"
                     >
                       Stanford HAI
                     </a>{' '}
@@ -255,7 +255,7 @@ export default async function TopicGuidePage({ params }: TopicPageProps) {
                       href="https://ourworldindata.org/energy"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-violet-600 dark:text-violet-400 hover:underline"
+                      className="inline-flex items-center min-h-6 py-1 text-violet-600 dark:text-violet-400 underline underline-offset-2"
                     >
                       Our World in Data - Energy
                     </a>{' '}
@@ -267,7 +267,7 @@ export default async function TopicGuidePage({ params }: TopicPageProps) {
                       href="https://www.iea.org/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-violet-600 dark:text-violet-400 hover:underline"
+                      className="inline-flex items-center min-h-6 py-1 text-violet-600 dark:text-violet-400 underline underline-offset-2"
                     >
                       International Energy Agency (IEA)
                     </a>{' '}
@@ -279,7 +279,7 @@ export default async function TopicGuidePage({ params }: TopicPageProps) {
                       href="https://www.ipcc.ch/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-violet-600 dark:text-violet-400 hover:underline"
+                      className="inline-flex items-center min-h-6 py-1 text-violet-600 dark:text-violet-400 underline underline-offset-2"
                     >
                       IPCC Reports
                     </a>{' '}
@@ -295,7 +295,7 @@ export default async function TopicGuidePage({ params }: TopicPageProps) {
                       href="https://www.oecd.org/employment/future-of-work/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-violet-600 dark:text-violet-400 hover:underline"
+                      className="inline-flex items-center min-h-6 py-1 text-violet-600 dark:text-violet-400 underline underline-offset-2"
                     >
                       OECD Employment Outlook
                     </a>{' '}
@@ -307,7 +307,7 @@ export default async function TopicGuidePage({ params }: TopicPageProps) {
                       href="https://www.nber.org/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-violet-600 dark:text-violet-400 hover:underline"
+                      className="inline-flex items-center min-h-6 py-1 text-violet-600 dark:text-violet-400 underline underline-offset-2"
                     >
                       NBER
                     </a>{' '}
@@ -319,7 +319,7 @@ export default async function TopicGuidePage({ params }: TopicPageProps) {
                       href="https://www.imf.org/en/Publications/WP"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-violet-600 dark:text-violet-400 hover:underline"
+                      className="inline-flex items-center min-h-6 py-1 text-violet-600 dark:text-violet-400 underline underline-offset-2"
                     >
                       IMF Working Papers
                     </a>{' '}
@@ -331,7 +331,7 @@ export default async function TopicGuidePage({ params }: TopicPageProps) {
           </div>
         </section>
 
-        <section className="mb-10 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+        <section className="mb-10 rounded-[2px] border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
           <h2 className="font-display text-2xl font-semibold mb-4">
             Try This Prompt in {SITE_NAME}
           </h2>
@@ -341,7 +341,7 @@ export default async function TopicGuidePage({ params }: TopicPageProps) {
           </p>
           <Link
             href={`/chat?message=${encodeURIComponent(guide.starterPrompt)}`}
-            className="inline-flex rounded-xl px-5 py-3 bg-slate-950 dark:bg-slate-700 text-white font-semibold hover:opacity-95 transition-opacity"
+            className="inline-flex rounded-[2px] px-5 py-3 bg-slate-950 dark:bg-slate-700 text-white font-semibold hover:opacity-95 transition-opacity"
           >
             Start Guided Challenge
           </Link>
@@ -355,7 +355,7 @@ export default async function TopicGuidePage({ params }: TopicPageProps) {
             {guide.faq.map((item) => (
               <article
                 key={item.question}
-                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5"
+                className="rounded-[2px] border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5"
               >
                 <h3 className="font-semibold mb-2">{item.question}</h3>
                 <p className="text-slate-700 dark:text-slate-300">{item.answer}</p>
@@ -373,7 +373,7 @@ export default async function TopicGuidePage({ params }: TopicPageProps) {
               <Link
                 key={item.slug}
                 href={`/learn/${item.slug}`}
-                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-violet-300 dark:hover:border-violet-700 transition-colors"
+                className="rounded-[2px] border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-violet-300 dark:hover:border-violet-700 transition-colors"
               >
                 <h3 className="font-semibold mb-1">{item.title}</h3>
                 <p className="text-sm text-slate-700 dark:text-slate-300">{item.description}</p>
@@ -389,31 +389,31 @@ export default async function TopicGuidePage({ params }: TopicPageProps) {
           >
             <Link
               href="/"
-              className="hover:text-violet-600 dark:hover:text-violet-400 transition-colors"
+              className="inline-flex items-center min-h-11 underline-offset-2 hover:underline"
             >
               Home
             </Link>
             <Link
               href="/chat"
-              className="hover:text-violet-600 dark:hover:text-violet-400 transition-colors"
+              className="inline-flex items-center min-h-11 underline-offset-2 hover:underline"
             >
               Start Chat
             </Link>
             <Link
               href="/about"
-              className="hover:text-violet-600 dark:hover:text-violet-400 transition-colors"
+              className="inline-flex items-center min-h-11 underline-offset-2 hover:underline"
             >
               About
             </Link>
             <Link
               href="/privacy-policy"
-              className="hover:text-violet-600 dark:hover:text-violet-400 transition-colors"
+              className="inline-flex items-center min-h-11 underline-offset-2 hover:underline"
             >
               Privacy Policy
             </Link>
             <Link
               href="/contact"
-              className="hover:text-violet-600 dark:hover:text-violet-400 transition-colors"
+              className="inline-flex items-center min-h-11 underline-offset-2 hover:underline"
             >
               Contact
             </Link>

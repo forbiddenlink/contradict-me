@@ -24,30 +24,16 @@ export default function ArgumentCardEnhanced({ argument, index = 0 }: ArgumentCa
 
   return (
     <m.div
-      initial={{ opacity: 0, y: 24, rotateX: 8, scale: 0.96 }}
-      animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
-      transition={{
-        duration: 0.6,
-        ease: [0.34, 1.56, 0.64, 1],
-        delay: index * 0.1,
-      }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.2, delay: index * 0.05 }}
       className="argument-card-enhanced group"
     >
-      {/* Faceted glass border effect */}
-      <div className="argument-facet-border" />
-
       {/* Header Section */}
       <div className="flex items-start justify-between gap-4 mb-4">
         {/* Position Badge */}
         <div className="flex-shrink-0">
           <m.div
-            initial={{ scale: 0, rotate: -180 }}
-            animate={{ scale: 1, rotate: 0 }}
-            transition={{
-              duration: 0.5,
-              ease: [0.34, 1.56, 0.64, 1],
-              delay: index * 0.1 + 0.2,
-            }}
             className={`position-badge ${
               argument.position === 'against'
                 ? 'position-badge-counterargument'
@@ -72,7 +58,7 @@ export default function ArgumentCardEnhanced({ argument, index = 0 }: ArgumentCa
       </div>
 
       {/* Main Claim with Citation */}
-      <h3 className="argument-claim group-hover:text-violet-700 dark:group-hover:text-violet-300 transition-colors">
+      <h3 className="argument-claim">
         {argument.mainClaim}
         <CitationTooltip source={argument.sourceMetadata} index={1} snippet={evidenceSnippet} />
       </h3>
@@ -279,173 +265,129 @@ export default function ArgumentCardEnhanced({ argument, index = 0 }: ArgumentCa
 
       <style jsx>{`
         .argument-card-enhanced {
-          @apply relative p-6 rounded-2xl;
-          @apply transition-all duration-500;
-          background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(248, 245, 255, 0.7));
-          backdrop-filter: blur(32px) saturate(180%);
-          -webkit-backdrop-filter: blur(32px) saturate(180%);
-          @apply border border-violet-200/40 dark:border-violet-700/30;
-          box-shadow:
-            0 2px 8px rgba(139, 92, 246, 0.08),
-            0 12px 32px rgba(139, 92, 246, 0.12),
-            inset 0 1px 0 rgba(255, 255, 255, 0.7);
+          position: relative;
+          padding: 1.5rem;
+          background: var(--sheet);
+          border: 1px solid var(--rule);
+          border-left: 2px solid var(--margin);
+          border-radius: 0;
         }
-
-        .dark .argument-card-enhanced {
-          background: linear-gradient(135deg, rgba(15, 33, 55, 0.95), rgba(31, 27, 61, 0.9));
-          box-shadow:
-            0 2px 8px rgba(139, 92, 246, 0.15),
-            0 12px 32px rgba(0, 0, 0, 0.3),
-            inset 0 1px 0 rgba(139, 92, 246, 0.1);
-        }
-
-        .argument-card-enhanced:hover {
-          @apply -translate-y-1 scale-[1.01];
-          box-shadow:
-            0 4px 16px rgba(139, 92, 246, 0.15),
-            0 24px 64px rgba(139, 92, 246, 0.2),
-            inset 0 1px 0 rgba(255, 255, 255, 0.9);
-          @apply border-violet-300/60 dark:border-violet-600/50;
-        }
-
-        .argument-facet-border {
-          @apply absolute inset-0 rounded-2xl;
-          @apply opacity-0 group-hover:opacity-100;
-          @apply transition-opacity duration-500;
-          @apply pointer-events-none;
-          background: linear-gradient(
-            135deg,
-            rgba(139, 92, 246, 0.3) 0%,
-            rgba(13, 154, 155, 0.2) 50%,
-            rgba(124, 58, 237, 0.3) 100%
-          );
-          filter: blur(16px);
-          z-index: -1;
-        }
-
         .position-badge {
-          @apply flex items-center gap-2 px-3 py-1.5 rounded-xl;
-          @apply text-xs font-bold uppercase tracking-wide;
-          @apply border;
-          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+          display: inline-flex;
+          align-items: center;
+          padding: 3px 7px 2px;
+          border: 2px solid currentColor;
+          border-radius: 2px;
+          font-family: var(--font-display), system-ui, sans-serif;
+          font-size: 0.9375rem;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          line-height: 1;
+          transform: rotate(-1.5deg);
         }
-
         .position-badge-counterargument {
-          @apply bg-gradient-to-br from-violet-100 to-purple-100;
-          @apply dark:from-violet-900/50 dark:to-purple-800/40;
-          @apply border-violet-400/60 dark:border-violet-500/40;
-          @apply text-violet-700 dark:text-violet-300;
+          color: var(--stamp);
         }
-
         .position-badge-supporting {
-          @apply bg-gradient-to-br from-teal-100 to-cyan-100;
-          @apply dark:from-teal-900/50 dark:to-cyan-800/40;
-          @apply border-teal-400/60 dark:border-teal-500/40;
-          @apply text-teal-700 dark:text-teal-300;
+          color: var(--ink-muted);
         }
-
         .position-icon {
-          @apply text-base;
+          display: none;
         }
-
-        .position-text {
-          @apply text-[10px];
-        }
-
         .argument-claim {
-          @apply text-xl font-bold;
-          @apply text-slate-800 dark:text-slate-100;
-          @apply leading-tight;
-          @apply transition-colors duration-200;
+          font-size: 1.25rem;
+          font-weight: 600;
+          line-height: 1.5rem;
+          color: var(--ink);
         }
-
         .argument-evidence {
-          @apply text-base leading-relaxed;
-          @apply text-slate-700 dark:text-slate-300;
+          font-family: var(--font-mono), monospace;
+          font-size: 1rem;
+          line-height: 1.5rem;
+          color: var(--ink);
         }
-
         .quality-metrics-section {
-          @apply space-y-3 p-4 rounded-xl;
-          @apply bg-slate-50/50 dark:bg-slate-900/30;
-          @apply border border-slate-200/50 dark:border-slate-700/30;
+          display: grid;
+          gap: 0.75rem;
+          padding: 1rem 0;
+          border-top: 1px solid var(--rule);
+          border-bottom: 1px solid var(--rule);
         }
-
         .collapsible-trigger,
         .collapsible-trigger-warning {
-          @apply flex items-center gap-2 w-full;
-          @apply text-sm font-semibold;
-          @apply text-slate-700 dark:text-slate-300;
-          @apply hover:text-violet-600 dark:hover:text-violet-400;
-          @apply transition-colors duration-200;
-          @apply cursor-pointer;
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          width: 100%;
+          min-height: 44px;
+          font-size: 0.875rem;
+          font-weight: 600;
+          color: var(--ink);
+          cursor: pointer;
         }
-
         .collapsible-trigger-warning {
-          @apply text-amber-700 dark:text-amber-400;
-          @apply hover:text-amber-800 dark:hover:text-amber-300;
+          color: var(--margin-text);
         }
-
+        .collapsible-trigger:hover,
+        .collapsible-trigger-warning:hover {
+          text-decoration: underline;
+        }
         .collapsible-icon {
-          @apply text-slate-400 dark:text-slate-600;
-          @apply ml-auto;
+          color: var(--ink-muted);
+          margin-left: auto;
         }
-
         .collapsible-title {
-          @apply flex-grow;
+          flex-grow: 1;
+          text-align: left;
         }
-
         .warning-icon {
-          @apply text-base;
+          display: none;
         }
-
         .supporting-points-list {
-          @apply mt-3 space-y-2;
+          margin-top: 0.75rem;
+          display: grid;
+          gap: 0.5rem;
         }
-
         .supporting-point-item {
-          @apply flex items-start gap-2;
-          @apply text-sm text-slate-700 dark:text-slate-300;
-          @apply leading-relaxed;
+          display: flex;
+          gap: 0.5rem;
+          font-size: 0.875rem;
+          line-height: 1.5rem;
+          color: var(--ink);
         }
-
         .supporting-point-bullet {
-          @apply text-violet-500 dark:text-violet-400;
-          @apply flex-shrink-0 mt-0.5;
+          flex-shrink: 0;
+          color: var(--margin-text);
         }
-
         .supporting-point-text {
-          @apply flex-grow;
+          flex-grow: 1;
         }
-
         .source-preview {
-          @apply space-y-2;
+          display: grid;
+          gap: 0.5rem;
         }
-
         .source-preview-text {
-          @apply text-xs text-slate-700 dark:text-slate-300;
-          @apply leading-relaxed;
+          font-size: 0.8125rem;
+          line-height: 1.25rem;
+          color: var(--ink-muted);
         }
-
         .argument-tag {
-          @apply inline-flex items-center;
-          @apply px-2.5 py-1 rounded-lg;
-          @apply text-xs font-medium;
-          @apply bg-slate-100 dark:bg-slate-800/50;
-          @apply text-slate-700 dark:text-slate-300;
-          @apply border border-slate-200/50 dark:border-slate-700/50;
-          @apply transition-all duration-200;
-          @apply hover:bg-violet-100 dark:hover:bg-violet-900/30;
-          @apply hover:text-violet-700 dark:hover:text-violet-300;
-          @apply hover:border-violet-300 dark:hover:border-violet-700;
+          display: inline-flex;
+          align-items: center;
+          padding: 2px 8px;
+          border: 1px solid var(--rule);
+          border-radius: 2px;
+          font-size: 0.75rem;
+          color: var(--ink-muted);
         }
-
         .limitations-content {
-          @apply mt-3 p-4 rounded-xl;
-          @apply text-sm text-amber-800 dark:text-amber-200;
-          @apply bg-amber-50/80 dark:bg-amber-950/30;
-          @apply border-l-4 border-amber-500 dark:border-amber-600;
-          @apply leading-relaxed;
-          @apply overflow-hidden;
+          margin-top: 0.75rem;
+          padding: 0.75rem 1rem;
+          font-size: 0.875rem;
+          line-height: 1.5rem;
+          color: var(--ink);
+          border-left: 2px solid var(--margin);
+          overflow: hidden;
         }
       `}</style>
     </m.div>

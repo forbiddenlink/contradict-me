@@ -298,11 +298,11 @@ export default function DebatePage() {
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950">
       {/* Header */}
-      <header className="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-b border-gray-200 dark:border-gray-700">
+      <header className="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 border-b border-gray-200 dark:border-gray-700">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="relative p-2.5 rounded-xl bg-slate-950 dark:bg-slate-700 shadow-lg shadow-violet-500/30">
+              <div className="relative p-2.5 rounded-[2px] bg-slate-950 dark:bg-slate-700 shadow-violet-500/30">
                 <svg
                   className="w-7 h-7 text-white"
                   fill="none"
@@ -335,14 +335,14 @@ export default function DebatePage() {
               <div className="flex gap-2">
                 <button
                   onClick={shareDebate}
-                  className="p-2 rounded-lg bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 hover:bg-violet-200 dark:hover:bg-violet-900/50 transition-colors"
+                  className="p-2 rounded-[2px] bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 hover:bg-violet-200 dark:hover:bg-violet-900/50 transition-colors"
                   title="Share debate"
                 >
                   <Share2 className="w-5 h-5" />
                 </button>
                 <button
                   onClick={downloadTranscript}
-                  className="p-2 rounded-lg bg-teal-100 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400 hover:bg-teal-200 dark:hover:bg-teal-900/50 transition-colors"
+                  className="p-2 rounded-[2px] bg-teal-100 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400 hover:bg-teal-200 dark:hover:bg-teal-900/50 transition-colors"
                   title="Download transcript"
                 >
                   <Download className="w-5 h-5" />
@@ -361,7 +361,7 @@ export default function DebatePage() {
             animate={{ opacity: 1, y: 0 }}
             className="max-w-2xl mx-auto mb-8"
           >
-            <div className="bg-white/60 dark:bg-gray-800/60 backdrop-blur-xl rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-700">
+            <div className="bg-white/60 dark:bg-gray-800/60 rounded-[2px] p-8 border border-gray-200 dark:border-gray-700">
               <h2 className="text-xl font-semibold mb-4 text-gray-900 dark:text-white">
                 What should the AIs debate?
               </h2>
@@ -369,13 +369,13 @@ export default function DebatePage() {
                 value={topicInput}
                 onChange={(e) => setTopicInput(e.target.value)}
                 placeholder="E.g., Should universal basic income be implemented globally?"
-                className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-violet-500 resize-none"
+                className="w-full px-4 py-3 rounded-[2px] border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-violet-500 resize-none"
                 rows={3}
               />
               <button
                 onClick={startDebate}
                 disabled={!topicInput.trim()}
-                className="mt-4 w-full py-3 rounded-xl bg-slate-950 dark:bg-slate-700 text-white font-semibold hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
+                className="mt-4 w-full py-3 rounded-[2px] bg-slate-950 dark:bg-slate-700 text-white font-semibold hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
               >
                 <svg
                   className="w-5 h-5"
@@ -442,7 +442,7 @@ export default function DebatePage() {
               {/* Logical Larry Column */}
               <div className="space-y-4">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="p-3 rounded-xl bg-blue-100 dark:bg-blue-900/30">
+                  <div className="p-3 rounded-[2px] bg-blue-100 dark:bg-blue-900/30">
                     <Brain className="w-6 h-6 text-blue-600 dark:text-blue-400" />
                   </div>
                   <div>
@@ -459,7 +459,7 @@ export default function DebatePage() {
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: idx * 0.1 }}
-                        className="bg-blue-50 dark:bg-blue-900/20 rounded-xl p-4 border border-blue-200 dark:border-blue-800"
+                        className="bg-blue-50 dark:bg-blue-900/20 rounded-[2px] p-4 border border-blue-200 dark:border-blue-800"
                       >
                         <div className="flex items-center gap-2 mb-2 text-xs text-blue-600 dark:text-blue-400">
                           <span className="font-medium">Round {message.round}</span>
@@ -475,7 +475,7 @@ export default function DebatePage() {
               {/* Emotional Emma Column */}
               <div className="space-y-4">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="p-3 rounded-xl bg-pink-100 dark:bg-pink-900/30">
+                  <div className="p-3 rounded-[2px] bg-pink-100 dark:bg-pink-900/30">
                     <Heart className="w-6 h-6 text-pink-600 dark:text-pink-400" />
                   </div>
                   <div>
@@ -492,7 +492,7 @@ export default function DebatePage() {
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: idx * 0.1 }}
-                        className="bg-pink-50 dark:bg-pink-900/20 rounded-xl p-4 border border-pink-200 dark:border-pink-800"
+                        className="bg-pink-50 dark:bg-pink-900/20 rounded-[2px] p-4 border border-pink-200 dark:border-pink-800"
                       >
                         <div className="flex items-center gap-2 mb-2 text-xs text-pink-600 dark:text-pink-400">
                           <span className="font-medium">Round {message.round}</span>
@@ -519,7 +519,7 @@ export default function DebatePage() {
                     .map((message) => (
                       <div
                         key={message.id}
-                        className="bg-violet-50 dark:bg-violet-900/20 rounded-lg p-3 border border-violet-200 dark:border-violet-800"
+                        className="bg-violet-50 dark:bg-violet-900/20 rounded-[2px] p-3 border border-violet-200 dark:border-violet-800"
                       >
                         <p className="text-gray-800 dark:text-gray-200 text-sm">
                           {message.content}
@@ -533,7 +533,7 @@ export default function DebatePage() {
             {/* Interjection Input (only when debate is active) */}
             {debateState.isActive && (
               <div className="mb-8">
-                <div className="bg-white/60 dark:bg-gray-800/60 backdrop-blur-xl rounded-xl p-4 border border-gray-200 dark:border-gray-700">
+                <div className="bg-white/60 dark:bg-gray-800/60 rounded-[2px] p-4 border border-gray-200 dark:border-gray-700">
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     Interject with a question or point:
                   </label>
@@ -544,12 +544,12 @@ export default function DebatePage() {
                       onChange={(e) => setUserInterjection(e.target.value)}
                       onKeyDown={(e) => e.key === 'Enter' && handleInterjection()}
                       placeholder="E.g., What about environmental impact?"
-                      className="flex-1 px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-violet-500"
+                      className="flex-1 px-4 py-2 rounded-[2px] border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-violet-500"
                     />
                     <button
                       onClick={handleInterjection}
                       disabled={!userInterjection.trim() || isGenerating}
-                      className="px-4 py-2 rounded-lg bg-violet-600 text-white hover:bg-violet-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                      className="px-4 py-2 rounded-[2px] bg-violet-600 text-white hover:bg-violet-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                       aria-label="Send interjection"
                       title="Send interjection"
                     >
@@ -565,7 +565,7 @@ export default function DebatePage() {
               <m.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-slate-50 dark:bg-slate-900 rounded-2xl p-8 border border-gray-200 dark:border-gray-700"
+                className="bg-slate-50 dark:bg-slate-900 rounded-[2px] p-8 border border-gray-200 dark:border-gray-700"
               >
                 <div className="flex items-center justify-center gap-2 mb-6">
                   <Trophy className="w-6 h-6 text-yellow-600" />
@@ -578,7 +578,7 @@ export default function DebatePage() {
                   <div className="flex gap-4 justify-center">
                     <button
                       onClick={() => castVote('logical')}
-                      className="flex items-center gap-3 px-8 py-4 rounded-xl bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200 hover:bg-blue-200 dark:hover:bg-blue-900/50 transition-all shadow-lg hover:shadow-xl border-2 border-transparent hover:border-blue-500"
+                      className="flex items-center gap-3 px-8 py-4 rounded-[2px] bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200 hover:bg-blue-200 dark:hover:bg-blue-900/50 transition-all border-2 border-transparent hover:border-blue-500"
                     >
                       <Brain className="w-6 h-6" />
                       <span className="font-semibold">Logical Larry</span>
@@ -586,7 +586,7 @@ export default function DebatePage() {
                     </button>
                     <button
                       onClick={() => castVote('emotional')}
-                      className="flex items-center gap-3 px-8 py-4 rounded-xl bg-pink-100 dark:bg-pink-900/30 text-pink-800 dark:text-pink-200 hover:bg-pink-200 dark:hover:bg-pink-900/50 transition-all shadow-lg hover:shadow-xl border-2 border-transparent hover:border-pink-500"
+                      className="flex items-center gap-3 px-8 py-4 rounded-[2px] bg-pink-100 dark:bg-pink-900/30 text-pink-800 dark:text-pink-200 hover:bg-pink-200 dark:hover:bg-pink-900/50 transition-all border-2 border-transparent hover:border-pink-500"
                     >
                       <Heart className="w-6 h-6" />
                       <span className="font-semibold">Emotional Emma</span>

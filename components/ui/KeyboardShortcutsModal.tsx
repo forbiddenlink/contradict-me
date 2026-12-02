@@ -58,7 +58,7 @@ export default function KeyboardShortcutsModal() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+        className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"
         onClick={() => setIsOpen(false)}
       >
         <m.div
@@ -66,7 +66,7 @@ export default function KeyboardShortcutsModal() {
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.95, opacity: 0 }}
           transition={{ type: 'spring', duration: 0.3 }}
-          className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-2xl w-full max-h-[80vh] overflow-y-auto border border-slate-200 dark:border-slate-800"
+          className="bg-white dark:bg-slate-900 rounded-[2px] max-w-2xl w-full max-h-[80vh] overflow-y-auto border border-slate-200 dark:border-slate-800"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="sticky top-0 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex items-center justify-between">
@@ -106,7 +106,7 @@ export default function KeyboardShortcutsModal() {
                     .map((shortcut, index) => (
                       <div
                         key={index}
-                        className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
+                        className="flex items-center justify-between py-2 px-3 rounded-[2px] hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
                       >
                         <span className="text-slate-700 dark:text-slate-300 text-sm">
                           {shortcut.description}
@@ -114,7 +114,7 @@ export default function KeyboardShortcutsModal() {
                         <div className="flex items-center gap-1">
                           {shortcut.keys.map((key, keyIndex) => (
                             <span key={keyIndex} className="flex items-center">
-                              <kbd className="px-2 py-1 text-xs font-semibold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded shadow-sm">
+                              <kbd className="px-2 py-1 text-xs font-semibold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded">
                                 {key}
                               </kbd>
                               {keyIndex < shortcut.keys.length - 1 && (

@@ -46,7 +46,7 @@ export default function EnhancedThinkingIndicator({
       className="inline-flex flex-col gap-2 max-w-sm"
     >
       {/* Main indicator */}
-      <div className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-gradient-to-br from-violet-50/90 to-teal-50/90 dark:from-violet-950/30 dark:to-teal-950/30 backdrop-blur-md border border-violet-200/40 dark:border-violet-800/40">
+      <div className="flex items-center gap-3 px-4 py-3 rounded-[2px]  from-violet-50/90 to-teal-50/90 dark:from-violet-950/30 dark:to-teal-950/30 border border-violet-200/40 dark:border-violet-800/40">
         {/* Animated icon */}
         <m.div
           animate={{
@@ -107,7 +107,7 @@ export default function EnhancedThinkingIndicator({
           initial={{ width: 0 }}
           animate={{ width: `${progress}%` }}
           transition={{ duration: 0.5, ease: 'easeOut' }}
-          className="h-full bg-gradient-to-r from-violet-500 to-teal-500 rounded-full"
+          className="h-full  from-violet-500 to-teal-500 rounded-full"
         />
       </div>
     </m.div>
