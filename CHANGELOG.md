@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.1](https://github.com/forbiddenlink/contradict-me/compare/v1.3.0...v1.3.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* **deps:** override cross-spawn to 7.1.x for GHSA-ghv9-86vm-4v8m ([#182](https://github.com/forbiddenlink/contradict-me/issues/182)) ([fe23068](https://github.com/forbiddenlink/contradict-me/commit/fe2306850108e20524efad430e580a2c5192c6ee))
+
 ## [1.3.0](https://github.com/forbiddenlink/contradict-me/compare/v1.2.5...v1.3.0) (2026-12-02)
 
 
