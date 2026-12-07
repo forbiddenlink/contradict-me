@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.2](https://github.com/forbiddenlink/contradict-me/compare/v1.3.1...v1.3.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* **release:** request workflows permission on the release app token ([#185](https://github.com/forbiddenlink/contradict-me/issues/185)) ([5d826e9](https://github.com/forbiddenlink/contradict-me/commit/5d826e9819a468487e8ce9ed11f69336583e04d6))
+
 ## [1.3.1](https://github.com/forbiddenlink/contradict-me/compare/v1.3.0...v1.3.1) (2026-12-06)
 
 
