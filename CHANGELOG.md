@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.3](https://github.com/forbiddenlink/contradict-me/compare/v1.3.2...v1.3.3) (2026-12-08)
+
+
+### Bug Fixes
+
+* **deps:** raise minimatch override floor to 11.0.10 ([#187](https://github.com/forbiddenlink/contradict-me/issues/187)) ([d33fe54](https://github.com/forbiddenlink/contradict-me/commit/d33fe54ee43e9634c05b384703d146a8954c01e4))
+
 ## [1.3.2](https://github.com/forbiddenlink/contradict-me/compare/v1.3.1...v1.3.2) (2026-12-07)
 
 
