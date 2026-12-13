@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.4](https://github.com/forbiddenlink/contradict-me/compare/v1.3.3...v1.3.4) (2026-12-13)
+
+
+### Bug Fixes
+
+* **ui:** stop the belief input placeholder from being clipped on mobile ([#189](https://github.com/forbiddenlink/contradict-me/issues/189)) ([768483f](https://github.com/forbiddenlink/contradict-me/commit/768483fb64ce97976b3c1c918efff8b035924fbd))
+
 ## [1.3.3](https://github.com/forbiddenlink/contradict-me/compare/v1.3.2...v1.3.3) (2026-12-08)
 
 
