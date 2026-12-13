@@ -48,7 +48,7 @@ export default function PadSheet({ example }: PadSheetProps) {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              className="min-h-11 flex-1 min-w-[12rem] bg-transparent border-0 border-b-2 border-[color:var(--ink)] px-1 text-lg outline-none placeholder:text-[color:var(--ink-muted)] focus:border-[color:var(--stamp)]"
+              className="min-h-11 flex-1 min-w-[12rem] bg-transparent border-0 border-b-2 border-[color:var(--ink)] px-1 text-lg outline-none placeholder:text-[color:var(--ink-muted)] placeholder:text-[13px] sm:placeholder:text-lg placeholder:text-ellipsis focus:border-[color:var(--stamp)]"
               placeholder="Tell me something you believe strongly..."
               aria-label="Tell me something you believe strongly"
             />
