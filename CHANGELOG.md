@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.5](https://github.com/forbiddenlink/contradict-me/compare/v1.3.4...v1.3.5) (2026-12-13)
+
+
+### Bug Fixes
+
+* **ui:** truncate the belief placeholder with an ellipsis on /chat ([#191](https://github.com/forbiddenlink/contradict-me/issues/191)) ([00bf23f](https://github.com/forbiddenlink/contradict-me/commit/00bf23f667267e5f478f4060a33cf603eb546262))
+
 ## [1.3.4](https://github.com/forbiddenlink/contradict-me/compare/v1.3.3...v1.3.4) (2026-12-13)
 
 
