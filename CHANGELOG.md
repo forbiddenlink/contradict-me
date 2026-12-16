@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.4.0](https://github.com/forbiddenlink/contradict-me/compare/v1.3.5...v1.4.0) (2026-12-16)
+
+
+### Features
+
+* **seo:** add llms.txt for AI search ([#193](https://github.com/forbiddenlink/contradict-me/issues/193)) ([313f8aa](https://github.com/forbiddenlink/contradict-me/commit/313f8aa976e8a49fa42580c4134606f5a7e6b419))
+
+
+### Bug Fixes
+
+* **deps:** patch vite and semver advisories ([#195](https://github.com/forbiddenlink/contradict-me/issues/195)) ([fee8a5e](https://github.com/forbiddenlink/contradict-me/commit/fee8a5e8ac762c8cca13479169aa141a4819ab1e))
+
 ## [1.3.5](https://github.com/forbiddenlink/contradict-me/compare/v1.3.4...v1.3.5) (2026-12-13)
 
 
