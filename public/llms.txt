@@ -1,0 +1,26 @@
+# ContradictMe
+
+> ContradictMe is an AI-powered debate and critical-thinking trainer that challenges your stated position with counter-arguments, evidence and rebuttals.
+
+You state an opinion on a topic and the app responds with steelman counter-arguments to help sharpen your reasoning. Conversations are stored in your browser (IndexedDB), with no account or server-side storage of your debates.
+
+## Practice
+
+- [Live debate chat](https://contradict-me.vercel.app/chat): Chat with the AI and have your position challenged
+- [Debate](https://contradict-me.vercel.app/debate): Structured AI debate on a topic you choose
+- [Question Quality Lab](https://contradict-me.vercel.app/question-lab): Improve how you frame questions
+- [Socratic Coach](https://contradict-me.vercel.app/coach): Guided questioning to test your reasoning
+
+## Learn
+
+- [Counterargument guides](https://contradict-me.vercel.app/learn): Curated guides to the strongest arguments on contested topics
+
+## About
+
+- [About ContradictMe](https://contradict-me.vercel.app/about): The mission behind the project
+- [Contact](https://contradict-me.vercel.app/contact): Get in touch
+
+## Optional
+
+- [Privacy policy](https://contradict-me.vercel.app/privacy-policy): How data is handled
+- [GitHub repository](https://github.com/forbiddenlink/contradict-me): Source code
