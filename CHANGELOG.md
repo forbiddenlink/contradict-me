@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.1](https://github.com/forbiddenlink/contradict-me/compare/v1.4.0...v1.4.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **deps:** bump next to 16.5.2 for the Dec 15 security advisories ([#197](https://github.com/forbiddenlink/contradict-me/issues/197)) ([1cd88a5](https://github.com/forbiddenlink/contradict-me/commit/1cd88a50f13ee361ef9b8d7b528a80424486ebfb))
+
 ## [1.4.0](https://github.com/forbiddenlink/contradict-me/compare/v1.3.5...v1.4.0) (2026-12-16)
 
 
