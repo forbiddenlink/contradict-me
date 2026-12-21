@@ -8,6 +8,7 @@ import {
 } from '@/lib/rate-limit';
 import { validateHistory } from '@/lib/chat-history';
 import { createHmac } from 'node:crypto';
+import { track } from '@vercel/analytics/server';
 
 const MAX_MESSAGE_LENGTH = 8000;
 const AGENT_TIMEOUT_MS = 30_000;
@@ -289,6 +290,12 @@ export async function POST(req: NextRequest) {
         { status: 503, headers: { ...jsonHeaders, 'Retry-After': '3600' } }
       );
     }
+
+    // Usage signal for the keep-or-archive decision. Analytics must never break a reply.
+    await track('chat_sent', {
+      mode: isDebateMode ? 'debate' : 'chat',
+      newConversation: history.length === 0,
+    }).catch(() => {});
 
     const spanName = isDebateMode
       ? `debate-turn-${detectedContext.speaker || debateContext?.speaker || 'unknown'}-round-${detectedContext.round || debateContext?.round || '?'}`

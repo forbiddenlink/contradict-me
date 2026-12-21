@@ -21,6 +21,9 @@ vi.mock('@/lib/rate-limit', () => ({
   getRateLimitHeaders: () => ({}),
 }));
 
+const trackMock = vi.fn(async (..._args: unknown[]) => {});
+vi.mock('@vercel/analytics/server', () => ({ track: (...args: unknown[]) => trackMock(...args) }));
+
 import { POST } from '@/app/api/chat/route';
 
 function makeReq(body: unknown): NextRequest {
@@ -128,5 +131,30 @@ describe('POST /api/chat', () => {
     const arg = traceMock.mock.calls[0][0];
     expect(arg.userId).not.toContain('203.0.113.7');
     expect(arg.userId).toMatch(/^[0-9a-f]{16}$/);
+  });
+  it('records one chat_sent event per upstream call, flagging new conversations', async () => {
+    await POST(makeReq({ message: 'hi', stream: false }));
+    expect(trackMock).toHaveBeenCalledTimes(1);
+    expect(trackMock).toHaveBeenCalledWith('chat_sent', { mode: 'chat', newConversation: true });
+    await POST(
+      makeReq({ message: 'more', stream: false, history: [{ role: 'user', content: 'a' }, { role: 'assistant', content: 'b' }] })
+    );
+    expect(trackMock).toHaveBeenLastCalledWith('chat_sent', { mode: 'chat', newConversation: false });
+  });
+
+  it('does not record chat_sent when the daily ceiling blocks the call', async () => {
+    const { rateLimit } = await import('@/lib/rate-limit');
+    vi.mocked(rateLimit)
+      .mockResolvedValueOnce({ success: true, limit: 25, remaining: 24, reset: 0 })
+      .mockResolvedValueOnce({ success: false, limit: 400, remaining: 0, reset: 0 });
+    await POST(makeReq({ message: 'hi', stream: false }));
+    expect(trackMock).not.toHaveBeenCalled();
+  });
+
+  it('still answers when analytics tracking fails', async () => {
+    trackMock.mockRejectedValueOnce(new Error('analytics down'));
+    const res = await POST(makeReq({ message: 'hi', stream: false }));
+    expect(res.status).toBe(200);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });
