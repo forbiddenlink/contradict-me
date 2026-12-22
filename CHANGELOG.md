@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.5.0](https://github.com/forbiddenlink/contradict-me/compare/v1.4.1...v1.5.0) (2026-12-22)
+
+
+### Features
+
+* **analytics:** count chat_sent per upstream call ([#201](https://github.com/forbiddenlink/contradict-me/issues/201)) ([fd99537](https://github.com/forbiddenlink/contradict-me/commit/fd99537f27ce728db4e227b5e12af93e5064c40f))
+
+
+### Bug Fixes
+
+* **deps:** parse5 8.1.1 and mysql2 3.25+ for open advisories ([#204](https://github.com/forbiddenlink/contradict-me/issues/204)) ([ed8b92d](https://github.com/forbiddenlink/contradict-me/commit/ed8b92d96395f83201f61d603fff16168248624d))
+
 ## [1.4.1](https://github.com/forbiddenlink/contradict-me/compare/v1.4.0...v1.4.1) (2026-12-17)
 
 
