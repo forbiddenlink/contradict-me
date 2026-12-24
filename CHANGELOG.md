@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.1](https://github.com/forbiddenlink/contradict-me/compare/v1.5.0...v1.5.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **privacy:** send privacy requests to a contact that works ([#208](https://github.com/forbiddenlink/contradict-me/issues/208)) ([0760c88](https://github.com/forbiddenlink/contradict-me/commit/0760c88d5f21a2a26ac5cf36080f1cdf8067844c))
+
 ## [1.5.0](https://github.com/forbiddenlink/contradict-me/compare/v1.4.1...v1.5.0) (2026-12-22)
 
 
