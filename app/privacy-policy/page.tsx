@@ -93,13 +93,13 @@ export default function PrivacyPolicyPage() {
           </h2>
           <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed">
             You can request deletion or correction of personal data associated with your support
-            communications by contacting us. For privacy inquiries, use{' '}
-            <a
-              href="mailto:privacy@contradict-me.vercel.app"
+            communications by contacting us. For privacy inquiries, use the{' '}
+            <Link
+              href="/contact"
               className="text-violet-600 dark:text-violet-400 hover:underline"
             >
-              privacy@contradict-me.vercel.app
-            </a>
+              contact page
+            </Link>
             .
           </p>
         </section>
