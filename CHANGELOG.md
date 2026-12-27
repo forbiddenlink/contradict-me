@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.2](https://github.com/forbiddenlink/contradict-me/compare/v1.5.1...v1.5.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* **deps:** take the patched Upstash packages ([#210](https://github.com/forbiddenlink/contradict-me/issues/210)) ([ef69fb9](https://github.com/forbiddenlink/contradict-me/commit/ef69fb92345efcb26dc599169bc2010bd5f0119f))
+
 ## [1.5.1](https://github.com/forbiddenlink/contradict-me/compare/v1.5.0...v1.5.1) (2026-12-24)
 
 
