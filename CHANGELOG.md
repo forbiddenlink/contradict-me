@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.3](https://github.com/forbiddenlink/contradict-me/compare/v1.5.2...v1.5.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* show the chat greeting in the visitor's own time ([#212](https://github.com/forbiddenlink/contradict-me/issues/212)) ([209e39e](https://github.com/forbiddenlink/contradict-me/commit/209e39ec98754e8af6c4e7b8aa2541ffacc8bf27))
+
 ## [1.5.2](https://github.com/forbiddenlink/contradict-me/compare/v1.5.1...v1.5.2) (2026-12-27)
 
 
