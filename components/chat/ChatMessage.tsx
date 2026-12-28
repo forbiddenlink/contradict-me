@@ -1,5 +1,6 @@
 'use client';
 
+import { useSyncExternalStore } from 'react';
 import dynamic from 'next/dynamic';
 import { Message } from '@/lib/types';
 import { SkeletonCard } from '../ui/SkeletonCard';
@@ -10,6 +11,25 @@ const ArgumentCardEnhanced = dynamic(() => import('../arguments/ArgumentCardEnha
   loading: () => <SkeletonCard />,
   ssr: false, // Only needed client-side for animations
 });
+
+const noopSubscribe = () => () => {};
+
+/**
+ * The server only knows its own clock (UTC), so it renders no time and the browser fills it in.
+ * suppressHydrationWarning is not enough: React keeps the server's text, which left the greeting
+ * hours away from the visitor's own messages.
+ */
+function useLocalTime(timestamp: number): string {
+  return useSyncExternalStore(
+    noopSubscribe,
+    () =>
+      new Date(timestamp).toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+      }),
+    () => ''
+  );
+}
 
 interface ChatMessageProps {
   message: Message;
@@ -63,6 +83,7 @@ function renderInlineMarkdown(text: string): React.ReactNode {
 
 export default function ChatMessage({ message, isStreaming = false }: ChatMessageProps) {
   const isUser = message.role === 'user';
+  const localTime = useLocalTime(message.timestamp);
   const parsed = !isUser ? parseAssistantMessage(message.content) : null;
 
   return (
@@ -119,10 +140,7 @@ export default function ChatMessage({ message, isStreaming = false }: ChatMessag
 
                     if (isArgument) {
                       return (
-                        <div
-                          key={idx}
-                          className="p-4 border border-[color:var(--rule)]"
-                        >
+                        <div key={idx} className="p-4 border border-[color:var(--rule)]">
                           <div className="prose prose-sm max-w-none dark:prose-invert">
                             {section.split('\n').map((line, i) => {
                               if (!line.trim()) return null;
@@ -237,17 +255,13 @@ export default function ChatMessage({ message, isStreaming = false }: ChatMessag
         )}
 
         {/* Timestamp */}
-        {/* Server renders in UTC; the visitor's clock and timezone differ, so the text is
-            expected to change on hydration (React #418 otherwise). */}
+        {/* The server's Date.now() differs from the browser's, so dateTime still changes. */}
         <time
           dateTime={new Date(message.timestamp).toISOString()}
           suppressHydrationWarning
           className={`block text-xs text-gray-500 dark:text-slate-500 mt-2 ${isUser ? 'text-right' : 'text-left'}`}
         >
-          {new Date(message.timestamp).toLocaleTimeString([], {
-            hour: '2-digit',
-            minute: '2-digit',
-          })}
+          {localTime || '\u00a0'}
         </time>
       </div>
     </div>

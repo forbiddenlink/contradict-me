@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { renderToString } from 'react-dom/server';
 import ChatMessage from '@/components/chat/ChatMessage';
 import { Message, Argument } from '@/lib/types';
 
@@ -60,6 +61,12 @@ describe('ChatMessage', () => {
       render(<ChatMessage message={message} />);
       // Timestamp should be displayed
       expect(screen.getByText(/\d{1,2}:\d{2}/)).toBeInTheDocument();
+    });
+
+    it('leaves the time out of the server HTML, where only the server clock is known', () => {
+      const html = renderToString(<ChatMessage message={userMessage} />);
+      expect(html).toContain('<time');
+      expect(html.match(/<time[^>]*>([^<]*)<\/time>/)?.[1].trim()).toBe('');
     });
   });
 
