@@ -179,21 +179,21 @@ export default function LearnHubPage() {
           className="mt-10 flex flex-wrap gap-4 text-sm sm:text-base"
           aria-label="Learn hub links"
         >
-          <Link href="/" className="text-violet-600 dark:text-violet-400 hover:underline">
+          <Link href="/" className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2">
             Home
           </Link>
-          <Link href="/chat" className="text-violet-600 dark:text-violet-400 hover:underline">
+          <Link href="/chat" className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2">
             Start Chat
           </Link>
-          <Link href="/about" className="text-violet-600 dark:text-violet-400 hover:underline">
+          <Link href="/about" className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2">
             About
           </Link>
-          <Link href="/contact" className="text-violet-600 dark:text-violet-400 hover:underline">
+          <Link href="/contact" className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2">
             Contact
           </Link>
           <Link
             href="/privacy-policy"
-            className="text-violet-600 dark:text-violet-400 hover:underline"
+            className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2"
           >
             Privacy Policy
           </Link>

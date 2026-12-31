@@ -604,7 +604,7 @@ export default function DebatePage() {
                     </p>
                     <button
                       onClick={() => setDebateState((prev) => ({ ...prev, userVote: undefined }))}
-                      className="mt-4 text-sm text-violet-600 dark:text-violet-400 hover:underline"
+                      className="mt-4 text-sm text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2"
                     >
                       Change vote
                     </button>
