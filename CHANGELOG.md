@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.4](https://github.com/forbiddenlink/contradict-me/compare/v1.5.3...v1.5.4) (2026-12-31)
+
+
+### Bug Fixes
+
+* **a11y:** underline text links and let keyboards scroll the chat ([#214](https://github.com/forbiddenlink/contradict-me/issues/214)) ([97dca33](https://github.com/forbiddenlink/contradict-me/commit/97dca337074f2b2da9596462342e75ce88df2e25))
+
 ## [1.5.3](https://github.com/forbiddenlink/contradict-me/compare/v1.5.2...v1.5.3) (2026-12-28)
 
 
