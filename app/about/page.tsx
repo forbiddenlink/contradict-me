@@ -210,7 +210,7 @@ export default function AboutPage() {
             href="https://nextjs.org/docs"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-violet-600 dark:text-violet-400 hover:underline"
+            className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2"
           >
             Next.js documentation
           </a>{' '}
@@ -219,7 +219,7 @@ export default function AboutPage() {
             href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-violet-600 dark:text-violet-400 hover:underline"
+            className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2"
           >
             Google Search Central
           </a>
@@ -298,7 +298,7 @@ export default function AboutPage() {
             visit the{' '}
             <Link
               href="/contact"
-              className="text-violet-600 dark:text-violet-400 hover:underline font-medium"
+              className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2 font-medium"
             >
               contact page
             </Link>
@@ -307,27 +307,27 @@ export default function AboutPage() {
         </section>
 
         <div className="flex flex-wrap gap-4 text-sm sm:text-base">
-          <Link href="/" className="text-violet-600 dark:text-violet-400 hover:underline">
+          <Link href="/" className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2">
             Home
           </Link>
-          <Link href="/chat" className="text-violet-600 dark:text-violet-400 hover:underline">
+          <Link href="/chat" className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2">
             Chat
           </Link>
-          <Link href="/analytics" className="text-violet-600 dark:text-violet-400 hover:underline">
+          <Link href="/analytics" className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2">
             Analytics
           </Link>
-          <Link href="/debate" className="text-violet-600 dark:text-violet-400 hover:underline">
+          <Link href="/debate" className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2">
             Debate Arena
           </Link>
-          <Link href="/learn" className="text-violet-600 dark:text-violet-400 hover:underline">
+          <Link href="/learn" className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2">
             Learn
           </Link>
-          <Link href="/contact" className="text-violet-600 dark:text-violet-400 hover:underline">
+          <Link href="/contact" className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2">
             Contact
           </Link>
           <Link
             href="/privacy-policy"
-            className="text-violet-600 dark:text-violet-400 hover:underline"
+            className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2"
           >
             Privacy
           </Link>

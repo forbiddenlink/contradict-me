@@ -96,7 +96,7 @@ export default function PrivacyPolicyPage() {
             communications by contacting us. For privacy inquiries, use the{' '}
             <Link
               href="/contact"
-              className="text-violet-600 dark:text-violet-400 hover:underline"
+              className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2"
             >
               contact page
             </Link>
@@ -128,7 +128,7 @@ export default function PrivacyPolicyPage() {
               href="https://gdpr-info.eu/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-violet-600 dark:text-violet-400 hover:underline"
+              className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2"
             >
               GDPR reference guidance
             </a>{' '}
@@ -137,7 +137,7 @@ export default function PrivacyPolicyPage() {
               href="https://oag.ca.gov/privacy/ccpa"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-violet-600 dark:text-violet-400 hover:underline"
+              className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2"
             >
               California Attorney General CCPA overview
             </a>
@@ -312,25 +312,25 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <div className="flex flex-wrap gap-4 text-sm sm:text-base">
-          <Link href="/" className="text-violet-600 dark:text-violet-400 hover:underline">
+          <Link href="/" className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2">
             Home
           </Link>
-          <Link href="/chat" className="text-violet-600 dark:text-violet-400 hover:underline">
+          <Link href="/chat" className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2">
             Chat
           </Link>
-          <Link href="/analytics" className="text-violet-600 dark:text-violet-400 hover:underline">
+          <Link href="/analytics" className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2">
             Analytics
           </Link>
-          <Link href="/debate" className="text-violet-600 dark:text-violet-400 hover:underline">
+          <Link href="/debate" className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2">
             Debate Arena
           </Link>
-          <Link href="/learn" className="text-violet-600 dark:text-violet-400 hover:underline">
+          <Link href="/learn" className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2">
             Learn
           </Link>
-          <Link href="/about" className="text-violet-600 dark:text-violet-400 hover:underline">
+          <Link href="/about" className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2">
             About
           </Link>
-          <Link href="/contact" className="text-violet-600 dark:text-violet-400 hover:underline">
+          <Link href="/contact" className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2">
             Contact
           </Link>
         </div>

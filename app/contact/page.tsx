@@ -145,7 +145,7 @@ export default function ContactPage() {
             <li>
               Email:{' '}
               <a
-                className="text-violet-600 dark:text-violet-400 hover:underline"
+                className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2"
                 href="mailto:purplegumdropz@gmail.com"
               >
                 purplegumdropz@gmail.com
@@ -163,7 +163,7 @@ export default function ContactPage() {
             href="https://vercel.com/docs"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-violet-600 dark:text-violet-400 hover:underline"
+            className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2"
           >
             Vercel Docs
           </a>{' '}
@@ -172,7 +172,7 @@ export default function ContactPage() {
             href="https://datatracker.ietf.org/doc/html/rfc9110"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-violet-600 dark:text-violet-400 hover:underline"
+            className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2"
           >
             HTTP Semantics standard
           </a>
@@ -201,21 +201,21 @@ export default function ContactPage() {
         </section>
 
         <div className="flex flex-wrap gap-4 text-sm sm:text-base">
-          <Link href="/" className="text-violet-600 dark:text-violet-400 hover:underline">
+          <Link href="/" className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2">
             Home
           </Link>
-          <Link href="/learn" className="text-violet-600 dark:text-violet-400 hover:underline">
+          <Link href="/learn" className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2">
             Learn
           </Link>
-          <Link href="/chat" className="text-violet-600 dark:text-violet-400 hover:underline">
+          <Link href="/chat" className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2">
             Start Chat
           </Link>
-          <Link href="/about" className="text-violet-600 dark:text-violet-400 hover:underline">
+          <Link href="/about" className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2">
             About
           </Link>
           <Link
             href="/privacy-policy"
-            className="text-violet-600 dark:text-violet-400 hover:underline"
+            className="text-violet-600 dark:text-violet-400 underline underline-offset-2 hover:decoration-2"
           >
             Privacy Policy
           </Link>

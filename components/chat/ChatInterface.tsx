@@ -736,6 +736,7 @@ export default function ChatInterface({ initialMessage }: Readonly<ChatInterface
         <div
           className="flex-1 overflow-y-auto px-4 py-6 space-y-6 min-h-0"
           role="log"
+          tabIndex={0}
           aria-live="polite"
           aria-label="Chat conversation"
         >
