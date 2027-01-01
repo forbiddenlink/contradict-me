@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.6](https://github.com/forbiddenlink/contradict-me/compare/v1.5.5...v1.5.6) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps:** put the Trigger.dev SDK on the build package's version ([#219](https://github.com/forbiddenlink/contradict-me/issues/219)) ([8ab3859](https://github.com/forbiddenlink/contradict-me/commit/8ab3859ee57a09bfdb94d6872d9243144dad99c2))
+
 ## [1.5.5](https://github.com/forbiddenlink/contradict-me/compare/v1.5.4...v1.5.5) (2027-01-01)
 
 
