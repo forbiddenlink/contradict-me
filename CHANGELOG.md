@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.5](https://github.com/forbiddenlink/contradict-me/compare/v1.5.4...v1.5.5) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps:** update non-major (automerge) ([#217](https://github.com/forbiddenlink/contradict-me/issues/217)) ([13848eb](https://github.com/forbiddenlink/contradict-me/commit/13848eb865e01306f7df87f61dd4c0391fda8f3c))
+
 ## [1.5.4](https://github.com/forbiddenlink/contradict-me/compare/v1.5.3...v1.5.4) (2026-12-31)
 
 
