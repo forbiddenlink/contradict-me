@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.7](https://github.com/forbiddenlink/contradict-me/compare/v1.5.6...v1.5.7) (2027-01-02)
+
+
+### Bug Fixes
+
+* **deps:** raise stale security override floors ([#221](https://github.com/forbiddenlink/contradict-me/issues/221)) ([c9ab91e](https://github.com/forbiddenlink/contradict-me/commit/c9ab91e7e52b914aa7c07de6e4163e9d240ff34f))
+
 ## [1.5.6](https://github.com/forbiddenlink/contradict-me/compare/v1.5.5...v1.5.6) (2027-01-01)
 
 
